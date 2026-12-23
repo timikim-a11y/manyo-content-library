@@ -80,9 +80,18 @@
   };
 
   const parse = t => {
-    const a = t.search(/[[{]/), b = Math.max(t.lastIndexOf(']'), t.lastIndexOf('}'));
-    if (a < 0 || b < a) throw { code: 'unavailable' };
-    return JSON.parse(t.slice(a, b + 1));
+    const fence = /```(?:json)?\s*([\s\S]*?)```/i.exec(t), tries = [fence && fence[1], t];
+    for (const x of tries) {
+      if (!x) continue;
+      // 앞뒤에 설명이 섞여 있어도 JSON 부분만 찾습니다.
+      for (let a = x.search(/[[{]/); a >= 0;) {
+        const b = x.lastIndexOf(x[a] === '[' ? ']' : '}');
+        if (b > a) try { return JSON.parse(x.slice(a, b + 1)); } catch {}
+        const n = x.slice(a + 1).search(/[[{]/); a = n < 0 ? -1 : a + 1 + n;
+        if (fence && x === fence[1]) break;
+      }
+    }
+    throw { code: 'unavailable' };
   };
   /* ── AI: 각자 넣은 키로 Anthropic에 직접 요청합니다. 키는 스프레드시트로 보내지 않습니다. ── */
   const tab = { get: () => { try { return sessionStorage.getItem(LS + 'ai') || ''; } catch { return ''; } }, set: v => { try { sessionStorage.setItem(LS + 'ai', v); } catch {} } };
@@ -100,7 +109,7 @@
       f('#k-del').onclick = () => { setKey('', false); end(false); };
       kbox.addEventListener('cancel', e => { e.preventDefault(); end(false); });
     }
-    kbox.querySelector('#k-msg').textContent = msg || 'AI 제안을 쓰려면 본인의 API 키를 입력하세요.';
+    kbox.querySelector('#k-msg').textContent = msg || '키를 넣으면 복사와 붙여넣기 없이 AI 제안이 자동으로 실행됩니다.';
     kbox.querySelector('#k-keep').checked = !!get('ai');
     kbox.querySelector('#k-del').hidden = !aiKey;
     done?.(false);
@@ -125,8 +134,52 @@
     if (res.status === 403 || res.status === 404) throw aiErr('이 키로는 설정된 모델을 쓸 수 없습니다. config.js의 AI_MODEL을 확인하세요');
     throw aiErr('AI 제안을 받지 못했습니다. 잠시 후 다시 시도하세요');
   }
+  /* ── 키가 없을 때: 질문을 복사해 본인의 Claude에서 답을 받고, 답변을 붙여넣습니다. ── */
+  let hbox, hdone, hprompt = '';
+  function byHand(prompt) {
+    if (!hbox) {
+      hbox = document.createElement('dialog');
+      hbox.innerHTML = '<form style="padding:24px;display:grid;gap:14px"><h2>내 Claude로 물어보기</h2><p class="mut">API 키 없이 평소 쓰는 Claude 계정을 사용합니다.</p><div><b>1. 질문을 복사하고 Claude를 엽니다</b><p class="sm mut">Claude 입력창에 붙여넣고 보내세요.</p><div class="row" style="margin-top:8px"><a class="b p" id="h-go" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none">질문 복사하고 Claude 열기</a><button type="button" class="b" id="h-cp">질문만 복사</button></div><p class="sm" id="h-ok" role="status"></p><details><summary>질문 내용 보기</summary><textarea id="h-q" readonly rows="6" aria-label="질문 내용" style="width:100%;margin-top:8px"></textarea></details></div><label class="f"><span><b>2. Claude의 답변을 붙여넣습니다</b></span><textarea id="h-a" rows="6" placeholder="답변 전체를 복사해 붙여넣으세요"></textarea></label><p class="sm" id="h-msg" role="alert"></p><div class="row"><button class="b p">답변 적용</button><button type="button" class="b" id="h-no">취소</button><button type="button" class="b" id="h-key">API 키로 자동 실행</button></div></form>';
+      document.body.append(hbox);
+      const f = x => hbox.querySelector(x), end = v => { hbox.close(); const d = hdone; hdone = null; d?.(v); };
+      const copyQ = () => {
+        const q = f('#h-q'), d = f('details'), was = d.open;
+        d.open = true; q.focus({ preventScroll: true }); q.select(); q.setSelectionRange(0, q.value.length);
+        let ok = false; try { ok = document.execCommand('copy'); } catch {}
+        if (ok) d.open = was;
+        f('#h-ok').textContent = ok ? '질문을 복사했습니다. Claude에 붙여넣으세요.' : '자동으로 복사하지 못했습니다. 아래 질문 내용을 직접 복사하세요.';
+        return ok;
+      };
+      f('#h-go').addEventListener('click', e => { if (!copyQ()) e.preventDefault(); });
+      f('#h-cp').onclick = copyQ;
+      f('form').addEventListener('submit', e => {
+        e.preventDefault();
+        const t = f('#h-a').value.trim(); let v = null;
+        if (!t) { f('#h-msg').textContent = '답변을 먼저 붙여넣으세요.'; return; }
+        try { v = parse(t); } catch {}
+        const list = hprompt.includes('JSON 배열');
+        if (v && list && !Array.isArray(v)) v = Object.values(v).find(Array.isArray) || null;
+        if (!v || (list ? !v.some(x => x && (x.text || x.hook)) : !(v.s1 || v.s2 || v.s3))) { f('#h-msg').textContent = '답변에서 내용을 찾지 못했습니다. 이번 질문에 대한 답변을 처음부터 끝까지 복사했는지 확인하세요.'; return; }
+        end({ value: v });
+      });
+      f('#h-no').onclick = () => end(null);
+      f('#h-key').onclick = () => end({ key: true });
+      hbox.addEventListener('cancel', e => { e.preventDefault(); end(null); });
+    }
+    hprompt = prompt;
+    hbox.querySelector('#h-q').value = prompt + '\n\n설명 없이 JSON만 코드 블록 하나에 담아 답해 주세요. 파일이나 아티팩트로 만들지 마세요.';
+    for (const x of ['#h-ok', '#h-msg']) hbox.querySelector(x).textContent = '';
+    hbox.querySelector('#h-a').value = ''; hbox.querySelector('details').open = false;
+    hdone?.(null);
+    return new Promise(r => { hdone = r; if (!hbox.open) hbox.showModal(); });
+  }
   const sample = { json: async prompt => {
-    if (!aiKey && !(await askKey())) throw aiErr('API 키를 넣으면 AI 제안을 쓸 수 있습니다');
+    if (!aiKey) {
+      const got = await byHand(prompt);
+      if (!got) throw aiErr('AI 제안을 취소했습니다');
+      if (!got.key) return got.value;
+      if (!(await askKey())) throw aiErr('AI 제안을 취소했습니다');
+    }
     return parse(await askClaude(prompt));
   } };
 
