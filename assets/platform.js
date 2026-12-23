@@ -91,10 +91,11 @@
   function askKey(msg) {
     if (!kbox) {
       kbox = document.createElement('dialog');
-      kbox.innerHTML = '<form style="padding:24px;display:grid;gap:14px"><h2>내 AI 키</h2><p id="k-msg"></p><label class="f">Anthropic API 키<input id="k-key" type="password" autocomplete="off" placeholder="sk-ant-..." required></label><label class="ck"><input type="checkbox" id="k-keep"><span>이 브라우저에 기억하기 <span class="mut">공용 컴퓨터에서는 선택하지 마세요. 선택하지 않으면 탭을 닫을 때 지워집니다.</span></span></label><p class="sm mut">AI를 쓸 때마다 이 키의 계정으로 요금이 나옵니다. 키는 팀 스프레드시트에 저장되지 않고 다른 팀원에게 보이지 않습니다.</p><div class="row"><button class="b p">저장</button><button type="button" class="b" id="k-no">취소</button><button type="button" class="b d" id="k-del">키 지우기</button></div></form>';
+      kbox.innerHTML = '<form style="padding:24px;display:grid;gap:14px"><h2>내 AI 키</h2><p id="k-msg"></p><label class="f">Anthropic API 키<input id="k-key" type="password" autocomplete="off" placeholder="sk-ant-..." required></label><label class="ck"><input type="checkbox" id="k-keep"><span>이 브라우저에 기억하기 <span class="mut">공용 컴퓨터에서는 선택하지 마세요. 선택하지 않으면 탭을 닫을 때 지워집니다.</span></span></label><p class="sm mut">AI를 쓸 때마다 이 키의 계정으로 요금이 나옵니다. 키는 팀 스프레드시트에 저장되지 않고 다른 팀원에게 보이지 않습니다.</p><p class="sm"><button type="button" id="k-help" style="background:none;border:0;padding:0;color:var(--vt);text-decoration:underline;min-height:28px">키 발급 방법 보기</button></p><div class="row"><button class="b p">저장</button><button type="button" class="b" id="k-no">취소</button><button type="button" class="b d" id="k-del">키 지우기</button></div></form>';
       document.body.append(kbox);
       const f = s => kbox.querySelector(s), end = ok => { f('#k-key').value = ''; kbox.close(); const d = done; done = null; d?.(ok); };
       kbox.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const v = f('#k-key').value.trim(); if (!v) return; setKey(v, f('#k-keep').checked); end(true); });
+      f('#k-help').onclick = () => { end(false); location.hash = 'ai-setup'; };
       f('#k-no').onclick = () => end(false);
       f('#k-del').onclick = () => { setKey('', false); end(false); };
       kbox.addEventListener('cancel', e => { e.preventDefault(); end(false); });
@@ -199,7 +200,7 @@
   }
   drawBar();
 
-  window.LIBRARY = { remote: !!API, sheetUrl: () => sheetUrl };
+  window.LIBRARY = { remote: !!API, sheetUrl: () => sheetUrl, askKey: () => askKey(), stats: force => call({ action: 'stats', force: !!force }) };
   window.claude = { use: async n => {
     await ready;
     return { db, user, sample, downloads: { save: async f => save(f.filename, f.data) } }[n] ?? null;
