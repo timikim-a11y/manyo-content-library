@@ -32,7 +32,7 @@ nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;co
 main>section{padding-block:26px 64px}
 </style>
 <header><div class="w"><div class="row sp top"><h1>마녀공장 콘텐츠 라이브러리</h1><button class="b l" id="new-brief" data-a="new">새 지시서</button></div>
-<nav aria-label="메뉴"><a href="#library">라이브러리</a><a href="#create">지시서 만들기</a><a href="#products">상품</a><a href="#hooks">후킹</a><a href="#weekly">주간 운영</a><a href="#results">성과</a><a href="#guide">가이드</a></nav></div></header>
+<nav aria-label="메뉴"><a href="#library">라이브러리</a><a href="#guide">가이드</a><a href="#products">상품</a><a href="#hooks">후킹</a><a href="#weekly">주간운영&amp;성과</a><a href="#create">지시서 만들기</a></nav></div></header>
 <div id="note" role="status" hidden><p class="w"></p></div>
 
 <main>
@@ -81,8 +81,22 @@ main>section{padding-block:26px 64px}
 .br{padding-block:8px}.br .t{height:14px;border-radius:7px;background:var(--vs);overflow:hidden;margin-top:4px}.br i{display:block;height:100%;background:var(--v)}.br i.ok{background:light-dark(#8db600,#d4f25a)}
 table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}th{background:var(--dk);color:#fff;font-weight:700;font-size:14px}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
-<section id="v-weekly" class="w" hidden><div class="row sp hd"><h2>주간 운영</h2><div class="row"><button class="b" data-a="wk" data-d="-7" id="wk-p">지난주</button><b id="wkl"></b><button class="b" data-a="wk" data-d="7" id="wk-n">다음 주</button></div></div><label class="row sm">주간 목표 편수 <input id="wtot" type="number" min="1" max="500" style="width:96px"><span class="mut">가이드 예시는 50편이며, 바꾸면 비율대로 나눕니다.</span></label><div id="wbody"></div></section>
-<section id="v-results" class="w" hidden><div class="row sp hd"><div><h2>성과</h2><p class="mut">집행한 지시서의 누적 수치를 합산해 계산합니다.</p></div><select id="r-ax" aria-label="기준" style="width:190px"><option value="dir">방향별</option><option value="fmt">형식별</option><option value="trig">첫 3초 트리거별</option><option value="hookType">후킹 유형별</option><option value="pro">상품별</option><option value="age">타깃 연령별</option></select></div><div id="rbody"></div></section>
+<style>
+.per{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-block:14px 18px}.per label{font-size:14px;font-weight:500}.per select,.per input{display:block;margin-top:4px;font-weight:400;width:auto;max-width:170px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--dk);color:#fff;border-radius:14px;overflow:hidden}.kp>div{padding:18px 20px}.kp b{display:block;font-size:clamp(22px,3.6vw,38px);line-height:1.15;font-weight:800}.kp b{white-space:nowrap}@media(max-width:700px){.kp{grid-template-columns:1fr}.kp>div{padding:12px 18px}.kp b{font-size:26px}}.kp span{color:#cfc8e0;font-size:14px}.kp .d{color:var(--lime);font-size:14px}
+.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px 18px;margin-block:16px 30px}.ks b{display:block;font-size:20px;line-height:1.3}.ks span{font-size:14px;color:var(--mut)}
+.ch2{position:relative;display:flex;gap:2px;height:210px;align-items:flex-end;border-bottom:1px solid var(--ln);margin-top:30px}.ch2 button{flex:1;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;position:relative}.ch2 i{display:block;width:min(100%,34px);background:var(--v);border-radius:4px 4px 0 0;min-height:1px}.ch2 button:hover i,.ch2 button:focus-visible i{background:light-dark(#3c25a6,#8f78f0)}.ch2 em{position:absolute;left:50%;translate:-50% 0;font-style:normal;font-size:13px;white-space:nowrap}
+.xl{display:flex;gap:2px;font-size:13px;color:var(--mut)}.xl span{flex:1;text-align:center;white-space:nowrap;overflow:visible}#tip{min-height:24px;font-size:14px;margin-top:8px}
+th button{background:none;border:0;color:#fff;font:inherit;padding:0;min-height:28px}th button[aria-pressed=true]{color:var(--lime)}td button.lk{background:none;border:0;padding:0;text-align:start;color:var(--vt);font-weight:500;text-decoration:underline;min-height:28px}
+.steps{margin:0;padding-inline-start:22px;display:grid;gap:9px}.steps a{color:var(--vt)}
+</style>
+<section id="v-weekly" class="w" hidden>
+<div class="row sp hd"><h2>주간운영 &amp; 성과</h2><div class="row"><a class="b" data-a="jump" data-to="w-plan" href="#weekly" style="text-decoration:none;color:inherit">주간 운영</a><a class="b" data-a="jump" data-to="w-perf" href="#weekly" style="text-decoration:none;color:inherit">성과</a></div></div>
+<div id="w-plan"><div class="row sp"><h3 style="font-size:21px">주간 운영</h3><div class="row"><button class="b" data-a="wk" data-d="-7" id="wk-p">지난주</button><b id="wkl"></b><button class="b" data-a="wk" data-d="7" id="wk-n">다음 주</button><button class="b" data-a="wkperf" id="wk-perf">이 주 성과 보기</button></div></div>
+<label class="row sm" style="margin-top:12px">주간 목표 편수 <input id="wtot" type="number" min="1" max="500" style="width:96px"><span class="mut">가이드 예시는 50편이며, 바꾸면 비율대로 나눕니다.</span></label><div id="wbody"></div></div>
+<div id="w-perf" style="border-top:1px solid var(--ln);margin-top:36px;padding-top:28px"><div class="row sp"><h3 style="font-size:21px">성과 대시보드</h3><div class="row"><span class="sm mut" id="p-at"></span><button class="b" data-a="reload" id="p-reload" hidden>새로고침</button></div></div>
+<div class="per"><label>기간<select id="p-pre"></select></label><label>시작일<input type="date" id="p-from"></label><label>종료일<input type="date" id="p-to"></label><label>상품·카테고리<select id="p-item"></select></label><label>채널<select id="p-ch"></select></label></div><div id="rbody"></div></div>
+</section>
 
 <style>
 #v-guide section{margin-top:44px}#v-guide h3{font-size:22px;margin-bottom:12px}.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px}.gl>div{border-top:1px solid var(--ln);padding-block:13px}
@@ -90,13 +104,13 @@ details{border-top:1px solid var(--ln)}summary{padding:13px 0;font-weight:700;cu
 dialog{border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);width:min(720px,94vw);max-height:90dvh}dialog::backdrop{background:#0c0914b0}#dlg>div{padding:22px;display:grid;gap:14px}#dlg td:first-child{width:92px;color:var(--vt);font-weight:700}#dlg td{white-space:pre-wrap}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
 </style>
-<section id="v-guide" class="w" hidden><h2>기획·제작 가이드 요약</h2><p class="mut">원본 「콘텐츠 기획·제작 실무 가이드」 30쪽의 기준표입니다. 점수와 추천도는 집행 전 전략 평가이므로 실제 성과로 검증하세요.</p><div id="gbody"></div></section>
+<section id="v-guide" class="w" hidden><h2>기획·제작 가이드 요약</h2><p class="mut">원본 「콘텐츠 기획·제작 실무 가이드」 30쪽의 기준표입니다. 점수와 추천도는 집행 전 전략 평가이므로 실제 성과로 검증하세요.</p><div class="row" style="margin-top:14px"><a class="b" data-a="jump" data-to="ai-setup" href="#guide" style="text-decoration:none;color:inherit">AI 연결 방법 보기</a></div><div id="gbody"></div></section>
 </main>
 <dialog id="dlg" aria-label="상세"><div></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 <script src="config.js"></script>
-<script src="assets/platform.js"></script>
+<script src="assets/platform.js?v=20261223b"></script>
 <script>
 {
 /* ── 가이드 기준 데이터 ── */
@@ -266,14 +280,59 @@ const share=(w)=>{const s=w.reduce((a,b)=>a+b,0),r=w.map(x=>x/s*total),f=r.map(M
 const bar=(n,v,t,s='')=>`<div class="br"><div class="row sp"><span>${n}</span><b>${v} / ${t}</b></div>${s?`<p class="sm mut">${s}</p>`:''}<div class="t"><i class="${v>=t?'ok':''}" style="width:${t?Math.min(100,v/t*100):v?100:0}%"></i></div></div>`;
 function weekly(){const e=new Date(week+'T00:00');e.setDate(e.getDate()+6);$('#wkl').textContent=`${md(week)} ~ ${md(ymd(e))}`;if(document.activeElement!==$('#wtot'))$('#wtot').value=total;
  const l=S.briefs.filter(b=>b.due&&mon(b.due)===week),nd=S.briefs.filter(b=>!b.due&&b.st!=='완료').length,a=share(PUR.map(p=>p[3])),c=share(Object.values(CAT).map(x=>x[2])),g=share(ORG.map(x=>x[1]));
- $('#wbody').innerHTML=`<div class="wk"><div><h3>목적별 (${l.length} / ${total}편)</h3>${PUR.map((p,i)=>bar(p[0],l.filter(b=>p[1].includes(+b.dir)).length,a[i],p[1].map(d=>DIR[d][1]).join(' · ')+' / KPI '+p[2])).join('')}</div><div><h3>형식별</h3>${Object.entries(CAT).map(([k,x],i)=>bar(x[0],l.filter(b=>(b.fmt||'')[0]===k).length,c[i])).join('')}</div><div><h3>제작 구분</h3>${ORG.map((x,i)=>bar(`${x[0]} ${x[1]}%`,l.filter(b=>b.org==i+1).length,g[i])).join('')}</div></div>${nd?`<p class="tip" style="margin-bottom:18px">제작 예정일이 없는 지시서가 ${nd}편 있습니다. 예정일을 넣어야 주간 집계에 잡힙니다.</p>`:''}<div class="cards">${l.sort((a,b)=>a.due<b.due?-1:1).map(card).join('')}</div>`}
+ $('#wbody').innerHTML=`<div class="wk"><div><h3>목적별 (${l.length} / ${total}편)</h3>${PUR.map((p,i)=>bar(p[0],l.filter(b=>p[1].includes(+b.dir)).length,a[i],p[1].map(d=>DIR[d][1]).join(' · ')+' / KPI '+p[2])).join('')}</div><div><h3>형식별</h3>${Object.entries(CAT).map(([k,x],i)=>bar(x[0],l.filter(b=>(b.fmt||'')[0]===k).length,c[i])).join('')}</div><div><h3>제작 구분</h3>${ORG.map((x,i)=>bar(`${x[0]} ${x[1]}%`,l.filter(b=>b.org==i+1).length,g[i])).join('')}</div></div>${nd?`<p class="tip" style="margin-bottom:18px">제작 예정일이 없는 지시서가 ${nd}편 있습니다. 예정일을 넣어야 주간 집계에 잡힙니다.</p>`:''}${l.length?`<details open><summary>이 주 지시서 ${l.length}편</summary><div class="cards">${l.sort((a,b)=>a.due<b.due?-1:1).map(card).join('')}</div></details>`:''}`}
+const RM=!!window.LIBRARY?.remote;
 const calc=x=>({ctr:x.imp?x.clk/x.imp*100:null,cvr:x.clk?x.buy/x.clk*100:null,cpa:x.buy?x.cost/x.buy:null,roas:x.cost?x.rev/x.cost*100:null});
 const pc=v=>v==null?'-':v.toFixed(2)+'%',rs=v=>v==null?'-':Math.round(v).toLocaleString('ko-KR')+'%';
-function results(){const ax=$('#r-ax').value,l=S.briefs.filter(b=>b.perf&&Object.values(b.perf).some(num)),g={};
- for(const b of l){const k=({dir:dn(b.dir),fmt:fn(b.fmt),trig:TRG[b.trig?.[0]],hookType:b.hookType,pro:pn(b.pro),age:b.age})[ax]||'미지정',x=g[k]??={n:0,imp:0,clk:0,buy:0,cost:0,rev:0};x.n++;for(const f of['imp','clk','buy','cost','rev'])x[f]+=num(b.perf[f])}
- const rows=Object.entries(g).map(([k,x])=>[k,x,calc(x)]).sort((a,b)=>(b[2].roas??-1)-(a[2].roas??-1)),mx=Math.max(1,...rows.map(r=>r[2].roas||0));
- const su=RM&&window.LIBRARY.sheetUrl(),top=/^https:\/\//.test(su||'')?`<div class="tip row sp" style="margin-bottom:18px"><span>기간별 분석과 차트는 스프레드시트의 대시보드 탭에서 봅니다.</span><a class="b p" style="text-decoration:none" href="${esc(su)}" target="_blank" rel="noopener">시트 대시보드 열기</a></div>`:'';
- $('#rbody').innerHTML=top+(rows.length?`<div class="scroll"><table><thead><tr><th>구분</th><th class="n">편수</th><th class="n">CTR</th><th class="n">CVR</th><th class="n">CPA</th><th class="n">광고비</th><th class="n">ROAS</th></tr></thead><tbody>${rows.map(([k,x,c])=>`<tr><td style="min-width:150px">${esc(k)}<div class="br" style="padding:0"><div class="t" style="height:8px"><i style="width:${(c.roas||0)/mx*100}%"></i></div></div></td><td class="n">${x.n}</td><td class="n">${pc(c.ctr)}</td><td class="n">${pc(c.cvr)}</td><td class="n">${c.cpa==null?'-':won(c.cpa)+'원'}</td><td class="n">${won(x.cost)}원</td><td class="n"><b>${rs(c.roas)}</b></td></tr>`).join('')}</tbody></table></div><p class="sm mut" style="margin-top:12px">막대는 ROAS 비교입니다. 편수가 적은 조합은 우연일 수 있으니 더 테스트한 뒤 판단하세요.</p>`:`<div class="empty"><h3>아직 입력된 성과가 없습니다</h3><p>${RM?'광고명에 콘텐츠 코드(예: MC0001)를 넣어 집행하면 성과가 자동으로 연결됩니다.':'지시서를 열어 성과 입력을 누르면 방향·형식·트리거별 ROAS가 여기에 쌓입니다.'}</p><a class="b" href="#library" style="text-decoration:none;color:inherit">라이브러리로</a></div>`)}
+/* 성과 대시보드: 시트 연결이면 서버가 날짜별로 모은 값, 아니면 지시서에 직접 입력한 누적값을 씁니다. */
+let ST=null,stBusy=false,stErr='',PF={pre:'30',from:'',to:'',item:'',ch:''},AX='dir',MET='roas',SORT=['roas',-1];
+try{const p=JSON.parse(localStorage.getItem('perf-filter')||'null');if(p?.pre)PF={...PF,...p}}catch{}
+const shift=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return ymd(x)},yst=()=>shift(ymd(new Date()),-1);
+const PRE=[['7','최근 7일'],['14','최근 14일'],['30','최근 30일'],['tw','이번 주'],['lw','지난주'],['tm','이번 달'],['lm','지난달'],['all','전체 기간'],['c','직접 선택']];
+function range(){const t=ymd(new Date()),y=yst(),n=+PF.pre;if(n)return[shift(y,1-n),y];
+ if(PF.pre==='tw')return[mon(),shift(mon(),6)];if(PF.pre==='lw')return[shift(mon(),-7),shift(mon(),-1)];if(PF.pre==='tm')return[t.slice(0,8)+'01',t];
+ if(PF.pre==='lm'){const e=shift(t.slice(0,8)+'01',-1);return[e.slice(0,8)+'01',e]}return PF.pre==='c'?[PF.from,PF.to]:['','']}
+async function loadStats(force){if(!RM||stBusy)return;stBusy=true;stErr='';$('#p-reload').disabled=true;$('#p-at').textContent='불러오는 중입니다';
+ try{ST=await window.LIBRARY.stats(force)}catch(e){stErr=e?.code==='invalid_argument'?'old':'net'}stBusy=false;$('#p-reload').disabled=false;if(view==='weekly')perf()}
+const adRows=()=>{const by=new Map(S.briefs.map(b=>[b.code||b.id,b]));if(RM)return(ST?.rows||[]).map(r=>({b:by.get(r[0]),code:r[0],day:r[1],item:r[2],cat:r[3],ch:r[4],v:r.slice(5)}));
+ return S.briefs.filter(b=>b.perf&&Object.values(b.perf).some(num)).map(b=>{const p=b.perf;return{b,code:b.id,day:'',item:pn(b.pro),cat:'',ch:'',v:[num(p.imp),0,num(p.clk),num(p.buy),num(p.rev),num(p.cost),0]}})};
+const sumV=l=>l.reduce((a,x)=>a.map((q,i)=>q+(x.v[i]||0)),[0,0,0,0,0,0,0]),dv=(a,b,k=1)=>b?a/b*k:null;
+const mets=v=>({imp:v[0],r3:dv(v[1],v[6],100),clk:v[2],ctr:dv(v[2],v[0],100),buy:v[3],cvr:dv(v[3],v[2],100),rev:v[4],cost:v[5],cpa:dv(v[5],v[3]),roas:dv(v[4],v[5],100)});
+const p2=v=>v==null?'-':v.toFixed(2)+'%',w0=v=>v==null?'-':won(v)+'원',c0=v=>v==null?'-':won(v);
+const COL=[['imp','노출',c0],['r3','3초 조회율',p2],['clk','링크 클릭',c0],['ctr','CTR',p2],['buy','구매',c0],['cvr','CVR',p2],['rev','구매 전환값',w0],['cost','광고비(vat+)',w0],['cpa','CPA',w0],['roas','ROAS',v=>v==null?'-':won(v)+'%']];
+const short=(v,k)=>v==null?'-':k==='rev'||k==='cost'||k==='cpa'?(v>=1e8?(v/1e8).toFixed(1)+'억':v>=1e4?won(v/1e4)+'만':won(v)):k==='roas'?won(v)+'%':k==='ctr'||k==='cvr'||k==='r3'?v.toFixed(1)+'%':won(v);
+const AXS=[['dir','방향'],['fmt','형식'],['trig','첫 3초 트리거'],['hook','후킹 유형'],['age','타깃 연령'],['cat','카테고리'],['item','상품'],['ch','채널'],['code','콘텐츠']];
+const keyOf=(x,a)=>(a==='dir'?dn(x.b?.dir):a==='fmt'?fn(x.b?.fmt):a==='trig'?TRG[x.b?.trig?.[0]]:a==='hook'?x.b?.hookType:a==='age'?x.b?.age:a==='code'?x.code:x[a])||'미지정';
+const delta=(a,b)=>a==null||!b?'':`<span class="d">직전 기간 대비 ${a>=b?'+':''}${((a-b)/b*100).toFixed(1)}%</span>`;
+function perf(){const all=adRows(),[f,t]=range(),keep=(id,h)=>{const e=$(id);if(document.activeElement!==e)e.innerHTML=h};
+ keep('#p-pre',opt(PRE,PF.pre));for(const[i,v]of[['#p-from',f],['#p-to',t]])if(document.activeElement!==$(i))$(i).value=v||'';
+ const uq=k=>[...new Set(all.map(x=>x[k]).filter(Boolean))].sort();keep('#p-item',opt([...uq('cat').map(c=>['c:'+c,'카테고리: '+c]),...uq('item').map(c=>['i:'+c,c])],PF.item,'전체'));keep('#p-ch',opt(uq('ch').map(c=>[c,c]),PF.ch,'전체'));
+ $('#p-reload').hidden=!RM;if(!stBusy)$('#p-at').textContent=ST?.at?`${ST.at} 기준`:'';
+ for(const i of['#p-pre','#p-from','#p-to','#p-ch'])$(i).parentElement.hidden=!RM;
+ const flt=(a,b)=>all.filter(x=>x.b&&(!a||x.day>=a)&&(!b||(x.day&&x.day<=b))&&(!PF.item||(PF.item[0]==='c'?x.cat:x.item)===PF.item.slice(2))&&(!PF.ch||x.ch===PF.ch));
+ const l=RM?flt(f,t):flt('',''),box=$('#rbody');
+ if(RM&&!ST&&!stErr){box.innerHTML='<p class="mut">성과 데이터를 불러오는 중입니다.</p>';return}
+ if(stErr&&!ST){box.innerHTML=`<div class="empty"><h3>성과를 불러오지 못했습니다</h3><p>${stErr==='old'?'Apps Script가 이전 버전입니다. 관리자가 배포 관리에서 새 버전으로 배포해야 합니다.':'연결 상태를 확인하고 다시 시도하세요.'}</p><button class="b" data-a="reload">다시 시도</button></div>`;return}
+ if(!all.length){box.innerHTML=`<div class="empty"><h3>아직 연결된 광고 성과가 없습니다</h3>${RM?`<ol class="steps"><li>라이브러리에서 지시서를 열어 <b>코드 복사</b>를 누릅니다. 예: MC0001</li><li>광고명 맨 뒤에 코드를 붙여 집행합니다. 예: 퓨클오_릴스_MC0001</li><li>다음 날 오전 7시대에 수집되면 이 화면에 성과가 나타납니다.</li></ol>`:'<p>지시서를 열어 성과 입력을 누르면 방향·형식·트리거별 성과가 여기에 쌓입니다.</p>'}<button class="b" data-a="golib">라이브러리로</button></div>`+checks(all);return}
+ const m=mets(sumV(l));let pm=null;if(RM&&f&&t){const e=t>yst()?yst():t,n=Math.round((new Date(e+'T00:00')-new Date(f+'T00:00'))/864e5)+1;if(n>0)pm=mets(sumV(flt(shift(f,-n),shift(f,-1))))}
+ const big=[['rev','구매 전환값'],['cost','광고비(vat+)'],['roas','ROAS']],fmtOf=k=>COL.find(c=>c[0]===k)[2];
+ let h=`<div class="kp">${big.map(([k,n])=>`<div><span>${n}</span><b>${fmtOf(k)(m[k])}</b>${pm?delta(m[k],pm[k]):''}</div>`).join('')}</div><div class="ks">${COL.filter(c=>!big.some(b=>b[0]===c[0])).map(c=>`<div><span>${c[1]}</span><b>${c[2](m[c[0]])}</b></div>`).join('')}</div>`;
+ if(!l.length)h+='<p class="tip">선택한 조건에 해당하는 성과가 없습니다. 기간이나 상품을 바꿔 보세요.</p>';
+ else{
+ if(RM){const ds=l.map(x=>x.day).filter(Boolean).sort(),a=f||ds[0],z=t&&t<ds[ds.length-1]?t:ds[ds.length-1],days=(new Date(z+'T00:00')-new Date(a+'T00:00'))/864e5+1,wkly=days>31,bk=[];for(let d=wkly?mon(a):a;d<=z&&bk.length<120;d=shift(d,wkly?7:1))bk.push(d);
+  const g={};l.forEach(x=>{const k=wkly?mon(x.day):x.day;(g[k]??=[]).push(x)});CHD=bk.map(d=>({d,m:g[d]?mets(sumV(g[d])):null,wkly}));const mx=Math.max(...CHD.map(c=>c.m?.[MET]||0),0)||1,top=CHD.reduce((q,c,i)=>(c.m?.[MET]||0)>(CHD[q].m?.[MET]||0)?i:q,0),st=Math.ceil(bk.length/7);
+  h+=`<div class="row sp"><h3>${wkly?'주별':'일별'} 추이</h3><select id="p-met" aria-label="추이 지표" style="width:170px">${opt(COL.map(c=>[c[0],c[1]]),MET)}</select></div><div class="ch2" role="group" aria-label="${wkly?'주별':'일별'} ${COL.find(c=>c[0]===MET)[1]}">${CHD.map((c,i)=>{const v=c.m?.[MET],ht=v?v/mx*100:0;return`<button data-tip="${i}" aria-label="${md(c.d)} ${fmtOf(MET)(v??null)}"><i style="height:${ht}%;${v?'':'background:var(--ln)'}"></i>${v&&(i===top||i===CHD.length-1&&CHD.length<16)?`<em style="bottom:calc(${ht}% + 3px)">${short(v,MET)}</em>`:''}</button>`}).join('')}</div><div class="xl">${CHD.map((c,i)=>`<span>${i%st===0?(+c.d.slice(5,7))+'/'+(+c.d.slice(8)):''}</span>`).join('')}</div><p id="tip" class="mut">막대를 누르거나 올리면 자세한 수치가 나옵니다.</p>`}
+ const axs=RM?AXS:AXS.filter(a=>!['cat','ch'].includes(a[0]));if(!axs.some(a=>a[0]===AX))AX='dir';const g={};l.forEach(x=>{const k=keyOf(x,AX);(g[k]??=[]).push(x)});
+ const rows=Object.entries(g).map(([k,q])=>({k,n:new Set(q.map(x=>x.code)).size,b:q[0].b,...mets(sumV(q))})).sort((a,b)=>SORT[1]*((a[SORT[0]]??-1)-(b[SORT[0]]??-1))),mr=Math.max(1,...rows.map(r=>r.roas||0));
+ h+=`<h3 style="margin-top:32px">무엇이 성과를 냈나</h3><div class="ch" style="margin-block:12px">${axs.map(([k,n])=>`<button class="o" data-a="ax" data-v="${k}" id="ax-${k}" aria-pressed="${AX===k}">${n}</button>`).join('')}</div><div class="scroll"><table><thead><tr><th>${axs.find(a=>a[0]===AX)[1]}</th><th class="n">편수</th>${COL.map(c=>`<th class="n"><button data-a="sort" data-v="${c[0]}" id="so-${c[0]}" aria-pressed="${SORT[0]===c[0]}">${c[1]}${SORT[0]===c[0]?(SORT[1]<0?' ↓':' ↑'):''}</button></th>`).join('')}</tr></thead><tbody>${rows.slice(0,100).map(q=>`<tr><td style="min-width:170px">${AX==='code'&&q.b?`<button class="lk" data-a="dlg" data-k="brief" data-id="${esc(q.b.id)}">${esc((q.b.code?q.b.code+' ':'')+(q.b.hook||'후킹 미작성'))}</button>`:esc(q.k)}<div class="br" style="padding:0"><div class="t" style="height:8px"><i style="width:${(q.roas||0)/mr*100}%"></i></div></div></td><td class="n">${q.n}</td>${COL.map(c=>`<td class="n">${c[0]==='roas'?'<b>'+c[2](q[c[0]])+'</b>':c[2](q[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="sm mut" style="margin-top:10px">이름 아래 막대는 ROAS입니다. 편수가 적은 조합은 우연일 수 있으니 더 테스트한 뒤 판단하세요.</p>`}
+ const ac=document.activeElement?.id;box.innerHTML=h+checks(all);if(ac)document.getElementById(ac)?.focus({preventScroll:true})}
+let CHD=[];
+function checks(all){if(!RM||!ST)return'';const un=[...new Set(all.filter(x=>!x.b).map(x=>x.code))],q=[];
+ if(ST.none?.rows)q.push(`광고명에 코드가 없는 데이터가 ${won(ST.none.rows)}행(광고비 ${won(ST.none.cost)}원) 있습니다. 이 화면에는 포함되지 않습니다.`);if(un.length)q.push(`지시서가 없는 코드가 있습니다: ${esc(un.slice(0,10).join(', '))}`);if(ST.bad)q.push(`읽지 못한 성과 시트가 ${ST.bad}개 있습니다. 구글 시트의 설정 탭 마지막 열을 확인하세요.`);if(stErr)q.push('새로고침하지 못해 이전 데이터를 보여주고 있습니다.');
+ return q.length?`<div class="tip" style="margin-top:20px"><b>데이터 점검</b><br>${q.join('<br>')}</div>`:''}
+const tipShow=i=>{const c=CHD[i];if(!c||!$('#tip'))return;$('#tip').textContent=`${md(c.d)}${c.wkly?' 시작 주':''}: `+(c.m?`ROAS ${COL[9][2](c.m.roas)}, 구매 전환값 ${w0(c.m.rev)}, 광고비 ${w0(c.m.cost)}, 구매 ${c0(c.m.buy)}건, CTR ${p2(c.m.ctr)}`:'집행 없음')};
+for(const ev of['pointerover','focusin'])document.addEventListener(ev,e=>{const t=e.target.closest?.('[data-tip]');if(t)tipShow(+t.dataset.tip)});
+function weeklyView(){weekly();perf();if(RM&&!ST&&!stBusy&&!stErr&&S.briefs.length+(loaded.briefs||0))loadStats()}
 
 /* ── 가이드 ── */
 const tb=(h,r)=>`<div class="scroll"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -283,10 +342,16 @@ function guide(){if($('#gbody').innerHTML)return;$('#gbody').innerHTML=`<section
 <section><h3>매체별 적합도</h3><p class="mut sm">◎ 우선 추천 · ○ 활용 추천 · △ 선별적 활용</p><div class="scroll"><table><thead><tr><th>형식</th>${CH.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${MED.map(m=>`<tr><td style="min-width:120px">${m[0]}</td>${[...m[1]].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
 <section><h3>우선 테스트할 트리거 10가지</h3><div class="scroll"><table><thead><tr><th>트리거</th><th class="n">스크롤 정지</th><th class="n">시청 지속</th><th class="n">구매 전환</th></tr></thead><tbody>${TT.map((t,i)=>`<tr><td>${i+1}. ${TRG[t[0]]}</td><td class="n">${t[1]}</td><td class="n">${t[2]}</td><td class="n">${t[3]}</td></tr>`).join('')}</tbody></table></div><p class="tip" style="margin-top:12px">조회수 심리와 구매 심리는 다릅니다. 재미와 충격으로 얻은 조회수가 구매로 이어지지 않을 수 있습니다.</p></section>
 <section><h3>고정 시리즈 7개</h3><div class="gl">${SER.map(s=>`<div><b>${s[0]}</b><p class="sm mut">${s[1]}</p><p>${s[2]}</p></div>`).join('')}</div></section>
-<section><h3>표현·광고 기준</h3><div class="gl">${RUL.map(r=>`<div>${r}</div>`).join('')}</div></section>`}
+<section><h3>표현·광고 기준</h3><div class="gl">${RUL.map(r=>`<div>${r}</div>`).join('')}</div></section>
+<section id="ai-setup"><h3>AI 제안 연결하기</h3><p style="margin-bottom:14px">AI 조합 추천, 후킹 제안, 장면 초안은 각자 본인의 Anthropic API 키로 작동합니다. 키가 없어도 나머지 기능은 모두 쓸 수 있습니다.</p>
+<ol class="steps"><li><b>Claude Console에 가입하거나 로그인합니다.</b><br><a href="https://platform.claude.com" target="_blank" rel="noopener">platform.claude.com</a></li>
+<li><b>API 크레딧을 충전합니다.</b> Billing 화면에서 Buy credits를 누릅니다. Claude 구독 요금과는 별도입니다.<br><a href="https://platform.claude.com/settings/billing" target="_blank" rel="noopener">platform.claude.com/settings/billing</a></li>
+<li><b>API 키를 만듭니다.</b> Create key를 누르고 이름을 “콘텐츠 라이브러리”처럼 적습니다. 키는 만들 때 한 번만 보이니 바로 복사하세요. 버튼이 눌리지 않으면 회사 Console 관리자에게 권한을 요청합니다.<br><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com/settings/keys</a></li>
+<li><b>여기에 키를 넣습니다.</b> 아래 버튼을 누르고 <code>sk-ant-</code>로 시작하는 키를 붙여넣습니다.<br><button class="b p" data-a="aikey" id="g-aikey" style="margin-top:6px">내 AI 키 넣기</button></li>
+<li><b>확인합니다.</b> 지시서 만들기에서 상품과 방향을 고르고 AI 후킹 제안을 눌러 문구가 나오면 끝입니다.</li></ol>
+<div class="gl" style="margin-top:20px"><div><b>요금</b><p>AI 버튼을 누를 때마다 키 주인의 크레딧에서 차감됩니다. 자동 충전을 끄고 사용 한도를 걸어 두면 안전합니다.</p></div><div><b>키 보관</b><p>키는 팀 시트에 저장되지 않고 다른 팀원에게 보이지 않습니다. 기본은 탭을 닫으면 지워지며, “이 브라우저에 기억하기”는 개인 PC에서만 선택하세요.</p></div><div><b>“키가 맞지 않습니다”</b><p>앞뒤 공백 없이 전체를 복사했는지, Console에서 삭제하지 않은 키인지 확인합니다.</p></div><div><b>“크레딧이 부족합니다”</b><p>Billing 화면에서 잔액을 확인하고 충전합니다.</p></div><div><b>“연결하지 못했습니다”</b><p>회사 네트워크가 api.anthropic.com을 막고 있는지 확인합니다.</p></div><div><b>키가 새어 나갔다면</b><p>Console에서 바로 삭제하고 새로 만드세요. 키를 메신저나 문서로 공유하지 마세요.</p></div></div></section>`}
 
 /* ── 대화창 ── */
-const RM=window.LIBRARY?.remote;
 const rows=b=>[['콘텐츠 코드',b.code],['상품',pn(b.pro)],['상품페이지',pro(b.pro)?.url],['타깃',tgt(b)],['방향',dn(b.dir)],['형식',fn(b.fmt)],['심리',tr(b)],['후킹',b.hook&&b.hook+(b.hookType?` (${b.hookType}형)`:'')],['첫 장면',b.s1],['중간',b.s2],['마지막',b.s3],['CTA',[b.cta,b.ctaText].filter(Boolean).join(' · ')],['KPI',pur(b.dir)?.[2]],['USP',b.usp],['증명 방식',b.proof],['매체',(b.ch||[]).join(', ')],['길이·규격',b.len],['시리즈',b.series],['예정일',b.due],['담당',b.own?who(b.own):''],['링크',b.link],['메모',b.memo]].filter(r=>r[1]);
 const di=(k,l,ph='',t='text')=>`<label class="f">${l}<input id="d-${k}" data-d="${k}" type="${t}" ${t==='number'?'min="0" step="any"':''} value="${esc(D.v[k])}" placeholder="${esc(ph)}"></label>`;
 const cls='<button class="b" data-a="close" id="d-close">닫기</button>',del=()=>canDel()&&D.id?`<button class="b d" id="d-del" data-a="del">${delArm===D.id?'한 번 더 누르면 삭제':'삭제'}</button>`:'';
@@ -308,10 +373,11 @@ async function remove(){if(delArm!==D.id){delArm=D.id;$('#d-del').textContent='�
 $('#dlg').addEventListener('close',()=>{D=null});
 
 /* ── 화면 전환과 이벤트 ── */
-const V={library,create:form,products,hooks,weekly,results,guide};
-function show(v){view=V[v]?v:'library';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+view;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('#new-brief').hidden=view==='create';V[view]()}
+const V={library,create:form,products,hooks,weekly:weeklyView,guide},ALIAS={results:['weekly','w-perf'],'ai-setup':['guide','ai-setup']};
+const jump=id=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+function show(v){const al=ALIAS[v];if(al){v=al[0];setTimeout(()=>jump(al[1]),60)}view=V[v]?v:'library';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+view;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('#new-brief').hidden=view==='create';V[view]()}
 const go=v=>{if(location.hash!=='#'+v)location.hash=v;show(v);scrollTo(0,0)};
-addEventListener('hashchange',()=>{if(location.hash.slice(1)!==view){show(location.hash.slice(1));scrollTo(0,0)}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view){show(h);if(!ALIAS[h])scrollTo(0,0)}});
 const fresh=x=>{if(!F||F.id||x)F={...blank(),...x};go('create')};
 const A={new:()=>fresh(F&&F.id?{}:null),newp:t=>fresh({pro:t.dataset.id}),cell:t=>{if(+t.dataset.n){const on=$('#f-pro').value===t.dataset.id&&$('#f-dir').value===t.dataset.d;$('#f-pro').value=on?'':t.dataset.id;$('#f-dir').value=on?'':t.dataset.d;library()}else fresh({pro:t.dataset.id,dir:+t.dataset.d})},
 fp:t=>{$('#f-pro').value=$('#f-pro').value===t.dataset.id?'':t.dataset.id;library()},mine:()=>{mine=!mine;library()},clear:()=>{for(const i of['q','f-pro','f-dir','f-cat','f-st'])$('#'+i).value='';mine=false;library()},
@@ -323,12 +389,15 @@ sug:t=>{const h=F.sug[t.dataset.v];F.hook=h.text;if(HT.includes(h.type))F.hookTy
 hkeep:async()=>{if(S.hooks.some(h=>h.text===F.hook)){toast('이미 모음에 있습니다');return}if(await put(()=>db.doc('hooks/'+uid()).set({text:F.hook,dir:F.dir,type:F.hookType,ct:Date.now(),by:me||''})))toast('후킹 모음에 저장했습니다')},
 ai:t=>ai(t.dataset.k),puse:t=>{F=P.splice(t.dataset.i,1)[0];form();$('#v-create .lay').scrollIntoView()},psave:async t=>{const p=P[t.dataset.i];t.disabled=true;if(await put(()=>db.doc('briefs/'+uid()).set({...clean(p),at:Date.now(),ct:Date.now(),by:me||'',ai:true}))){P=P.filter(x=>x!==p);toast('라이브러리에 저장했습니다');form()}else t.disabled=false},
 std:t=>{const h=S.hooks.find(x=>x.id===t.dataset.id);if(!h.std&&S.hooks.filter(x=>x.std).length>=10){toast('팀 표준은 10개까지입니다. 하나를 먼저 해제하세요');return}put(()=>db.doc('hooks/'+h.id).update({std:!h.std}))},usehook:t=>{const h=S.hooks.find(x=>x.id===t.dataset.id);fresh({hook:h.text,dir:h.dir,hookType:h.type||''})},
+jump:t=>jump(t.dataset.to),aikey:()=>window.LIBRARY?.askKey?window.LIBRARY.askKey():toast('이 화면에서는 키가 필요 없습니다'),golib:()=>go('library'),reload:()=>loadStats(true),ax:t=>{AX=t.dataset.v;perf()},sort:t=>{const v=t.dataset.v;SORT=[v,SORT[0]===v?-SORT[1]:-1];perf()},
+wkperf:()=>{PF.pre='c';PF.from=week;PF.to=shift(week,6);savePF();perf();jump('w-perf')},
 wk:t=>{const d=new Date(week+'T00:00');d.setDate(d.getDate()+ +t.dataset.d);week=ymd(d);weekly()},
 csv:async()=>{const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},K=['콘텐츠 코드','상품','상품페이지','타깃','콘텐츠 카테고리','표현 형식','심리 트리거','후킹 유형','첫 3초 카피','첫 장면','중간 장면','마지막 장면','핵심 USP','증명 방식','영상 길이','CTA','매체','시리즈','상태','예정일','담당','노출','조회수','클릭','구매','광고비','매출','3초 유지율','저장 수','후속 조치'],L=flt().map(b=>{const p=b.perf||{};return[b.code,pn(b.pro),pro(b.pro)?.url,tgt(b),dn(b.dir),fn(b.fmt),tr(b),b.hookType,b.hook,b.s1,b.s2,b.s3,b.usp,b.proof,b.len,[b.cta,b.ctaText].filter(Boolean).join(' '),(b.ch||[]).join(', '),b.series,b.st,b.due,b.own?who(b.own):'',p.imp,p.view,p.clk,p.buy,p.cost,p.rev,p.r3,p.sv,b.act]});
  try{await dl.save({filename:'콘텐츠_라이브러리.csv',data:'\ufeff'+[K,...L].map(r=>r.map(q).join(',')).join('\r\n')})}catch{toast('내려받지 않았습니다')}}};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)A[t.dataset.a]?.(t);else if(e.target===$('#dlg'))$('#dlg').close()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t?.tagName==='A')e.preventDefault();if(t)A[t.dataset.a]?.(t);else if(e.target===$('#dlg'))$('#dlg').close()});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.f){F[d.f]=t.value;if(d.f==='pro')form();else draft()}else if(d.t){F.trig=F.trig.map((x,i)=>i==d.t?+t.value:x);form()}else if(d.q){F.q=F.q.map((x,i)=>i==d.q?+t.checked:x);draft()}else if(d.r){F.r=F.r.map((x,i)=>i==d.r?+t.checked:x);draft()}else if(d.d)D.v[d.d]=t.value;else if(t.id==='own-q'){const q=t.value.trim();if(q)user.search(q).then(l=>{if(!l.length||t.value.trim()!==q)return;l.forEach(p=>names[p.id]=p.name);people=l;if(l.length===1){F.own=l[0].id;draft()}if($('#i-own'))$('#i-own').innerHTML=opt(own(),F.own,'미정')})}else if(['q','f-pro','f-dir','f-cat','f-st'].includes(t.id))library();else if(t.id==='h-dir'||t.id==='h-std')hooks();else if(t.id==='r-ax')results()});
+ if(d.f){F[d.f]=t.value;if(d.f==='pro')form();else draft()}else if(d.t){F.trig=F.trig.map((x,i)=>i==d.t?+t.value:x);form()}else if(d.q){F.q=F.q.map((x,i)=>i==d.q?+t.checked:x);draft()}else if(d.r){F.r=F.r.map((x,i)=>i==d.r?+t.checked:x);draft()}else if(d.d)D.v[d.d]=t.value;else if(t.id==='own-q'){const q=t.value.trim();if(q)user.search(q).then(l=>{if(!l.length||t.value.trim()!==q)return;l.forEach(p=>names[p.id]=p.name);people=l;if(l.length===1){F.own=l[0].id;draft()}if($('#i-own'))$('#i-own').innerHTML=opt(own(),F.own,'미정')})}else if(['q','f-pro','f-dir','f-cat','f-st'].includes(t.id))library();else if(t.id==='h-dir'||t.id==='h-std')hooks();else if(t.id==='p-met'){MET=t.value;perf()}else if(['p-item','p-ch','p-pre'].includes(t.id)){PF[t.id.slice(2)]=t.value;if(t.id==='p-pre'&&t.value==='c'&&!PF.from){PF.from=shift(yst(),-29);PF.to=yst()}savePF();perf()}else if(t.id==='p-from'||t.id==='p-to'){[PF.from,PF.to]=range();PF.pre='c';PF[t.id.slice(2)]=t.value;savePF();perf()}});
+const savePF=()=>{try{localStorage.setItem('perf-filter',JSON.stringify(PF))}catch{}};
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a2==='st'){const id=D.id,b=S.briefs.find(x=>x.id===id);put(()=>db.doc('briefs/'+id).update({st:t.value,at:Date.now()})).then(ok=>ok&&toast(['제작','집행','완료'].includes(t.value)&&(b.q||[]).filter(Boolean).length<5?'상태를 바꿨습니다. 제작 전 점검이 아직 끝나지 않았습니다':'상태를 바꿨습니다'))}
  if(t.id==='wtot'){const n=Math.round(num(t.value));if(n>0&&n<=500)put(()=>db.doc('settings/weekly').set({total:n}))}});
 function refresh(){if(view==='create'){const e=$('#i-pro');if(e&&!busy){const a=document.activeElement;if(!a||a===document.body||!$('#form').contains(a))form();else for(const s of['#i-pro','#ai-pro'])if($(s))$(s).innerHTML=opt(S.products.map(p=>[p.id,p.name]),F.pro,'상품 선택')}}else V[view]();if(D?.k==='brief'&&$('#dlg').open&&!$('#dlg').contains(document.activeElement?.closest?.('select')))dialog()}
