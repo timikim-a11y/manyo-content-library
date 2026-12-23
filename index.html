@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마녀공장 콘텐츠 라이브러리</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#14101f);--sf:light-dark(#fff,#201a30);--ink:light-dark(#1f1a2e,#f3eff9);--mut:light-dark(#625c72,#b3abc6);--ln:light-dark(#ddd7e6,#3a324f);--v:#5b3fd6;--vt:light-dark(#4f35c4,#b9abff);--vs:light-dark(#ece7f9,#312852);--lime:#d4f25a;--dk:light-dark(#1f1a2e,#0c0914);--red:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.2;font-weight:800}h3{font-size:18px;line-height:1.35;font-weight:700}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}.mut{color:var(--mut)}.sm{font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.b{min-height:44px;padding:8px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);font-weight:500}.b:hover{border-color:var(--v)}.b.p{background:var(--v);border-color:var(--v);color:#fff;font-weight:700}.b.l{background:var(--lime);border-color:var(--lime);color:#1f1a2e;font-weight:700}.b.d{color:var(--red)}.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}.tag{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--vs);color:var(--vt);font-size:13px;font-weight:500}.tag.l{background:var(--lime);color:#1f1a2e;font-weight:700}
+.scroll{overflow-x:auto}label.f{display:block;font-size:14px;font-weight:500}label.f>*{margin-top:4px;font-weight:400;font-size:16px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--dk);color:#fff}header .top{padding-block:20px 10px}h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;font-weight:800}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:#cfc8e0;text-decoration:none;padding:11px 13px;border-bottom:4px solid transparent;font-weight:500}nav a[aria-current]{color:#fff;border-color:var(--lime);font-weight:700}
+#note{background:var(--lime);color:#1f1a2e;font-size:15px}#note p{padding-block:9px}
+#toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#1f1a2e;color:#fff;border:1px solid var(--lime);padding:11px 18px;border-radius:8px;z-index:99;max-width:92vw}
+main>section{padding-block:26px 64px}
+</style>
+<header><div class="w"><div class="row sp top"><h1>마녀공장 콘텐츠 라이브러리</h1><button class="b l" id="new-brief" data-a="new">새 지시서</button></div>
+<nav aria-label="메뉴"><a href="#library">라이브러리</a><a href="#create">지시서 만들기</a><a href="#products">상품</a><a href="#hooks">후킹</a><a href="#weekly">주간 운영</a><a href="#results">성과</a><a href="#guide">가이드</a></nav></div></header>
+<div id="note" role="status" hidden><p class="w"></p></div>
+
+<main>
+<style>
+#board{background:var(--dk);color:#fff;margin-top:-26px;padding-block:18px 26px}
+.pr{display:grid;grid-template-columns:210px minmax(0,1fr);gap:6px 16px;align-items:center;padding-block:8px}
+.pn{background:none;border:0;color:#fff;text-align:start;padding:6px 0;font-weight:700;min-height:44px;line-height:1.3}.pn small{display:block;font-weight:400;color:#bdb4d3;font-size:13px}.pn[aria-pressed=true]{color:var(--lime)}
+.cs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.c{border:0;border-radius:6px;min-height:58px;padding:5px 2px;background:#2f2745;color:#cfc8e0;font-size:13px;line-height:1.25}.c b{display:block;font-size:19px}.c.n1{background:#5b3fd6;color:#fff}.c.n2{background:#8f78f0;color:#120c24}.c.n3{background:#d4f25a;color:#1f1a2e}.c[aria-pressed=true]{outline:3px solid #fff}
+@media(max-width:860px){.pr{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.cs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px;margin-block:20px 12px}@media(max-width:820px){#filters{grid-template-columns:1fr 1fr}#filters>:first-child{grid-column:1/-1}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:9px;text-align:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:17px}.card:hover{border-color:var(--v)}.card strong{font-size:20px;line-height:1.35;font-weight:700}.card .ft{margin-top:auto;padding-top:9px;border-top:1px solid var(--ln);width:100%}
+.empty{padding:34px 20px;background:var(--sf);border:1px dashed var(--ln);border-radius:12px;display:grid;gap:12px;justify-items:start}
+</style>
+<section id="v-library">
+ <div id="board"><div class="w"><p class="sm" style="color:#cfc8e0">상품별로 10가지 방향이 얼마나 채워졌는지 보여줍니다. 빈 칸(+)을 누르면 그 방향으로 지시서를 시작합니다.</p><div id="matrix"></div></div></div>
+ <div class="w"><div id="filters"><input id="q" type="search" placeholder="후킹, 타깃, 장면 검색" aria-label="검색"><select id="f-pro" aria-label="상품"></select><select id="f-dir" aria-label="방향"></select><select id="f-cat" aria-label="형식"></select><select id="f-st" aria-label="상태"></select></div>
+ <div class="row sp" style="margin-bottom:14px"><p id="count" class="mut"></p><div class="row"><button class="b" id="mine" data-a="mine" aria-pressed="false">내 담당만</button><button class="b" data-a="clear" id="clear">필터 초기화</button><button class="b" data-a="csv" id="csv" hidden>CSV 내려받기</button></div></div>
+ <div id="list" class="cards"></div></div>
+</section>
+
+<style>
+#v-create .lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.pv{position:sticky;top:16px;background:var(--dk);color:#fff;border-radius:14px;padding:20px}.pv dl{margin:12px 0 0;display:grid;grid-template-columns:58px 1fr;gap:7px 10px;font-size:15px}.pv dt{color:var(--lime);font-weight:700}.pv dd{margin:0}.pv .no{color:#978db0}
+@media(max-width:980px){#v-create .lay{grid-template-columns:minmax(0,1fr)}.pv{position:static}}
+.st{padding-block:24px;border-top:1px solid var(--ln);display:grid;gap:13px}.st:first-child{border:0;padding-top:4px}.st h3{font-size:21px}
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}.o{min-height:52px;text-align:start;padding:9px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);line-height:1.35;font-weight:500}.o small{display:block;color:var(--mut);font-weight:400;font-size:13px}.o:hover{border-color:var(--v)}.o[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}.o[aria-pressed=true] small{color:#e5defd}
+.ch{display:flex;flex-wrap:wrap;gap:6px}.ch .o{min-height:44px;padding:7px 13px}
+.tip{background:var(--vs);border-radius:8px;padding:12px 14px;font-size:15px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;min-height:44px}.ck input{width:22px;height:22px;flex:none;accent-color:var(--v);margin:1px 0 0}
+.ai{border:1px solid var(--v);border-radius:14px;padding:18px;display:grid;gap:12px;background:var(--sf);margin-block:18px 26px}.pp{border-top:1px solid var(--ln);padding-top:12px;display:grid;gap:7px}
+</style>
+<section id="v-create" class="w" hidden><div id="form"></div></section>
+
+<style>
+.list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding-block:16px;border-top:1px solid var(--ln);align-items:center}
+.list dl{margin:6px 0 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:3px 12px;font-size:15px}.list dt{color:var(--mut)}.list dd{margin:0}
+.hd{margin-bottom:18px;gap:14px}@media(max-width:560px){.list>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-products" class="w" hidden><div class="row sp hd"><h2>상품</h2><button class="b p" data-a="dlg" data-k="product">상품 추가</button></div><div id="plist" class="list"></div></section>
+<section id="v-hooks" class="w" hidden><div class="row sp hd"><div><h2>후킹 모음</h2><p class="mut">가이드 권장대로 팀 표준 패턴 10가지를 골라 표시해 두세요. <b id="stdn"></b></p></div><button class="b p" data-a="dlg" data-k="hook">후킹 추가</button></div><div class="row" style="margin-bottom:14px"><select id="h-dir" aria-label="방향" style="width:210px"></select><label class="ck"><input type="checkbox" id="h-std">팀 표준만</label></div><div id="hlist" class="list"></div></section>
+
+<style>
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 36px;margin-block:22px}
+.br{padding-block:8px}.br .t{height:14px;border-radius:7px;background:var(--vs);overflow:hidden;margin-top:4px}.br i{display:block;height:100%;background:var(--v)}.br i.ok{background:light-dark(#8db600,#d4f25a)}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}th{background:var(--dk);color:#fff;font-weight:700;font-size:14px}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section id="v-weekly" class="w" hidden><div class="row sp hd"><h2>주간 운영</h2><div class="row"><button class="b" data-a="wk" data-d="-7" id="wk-p">지난주</button><b id="wkl"></b><button class="b" data-a="wk" data-d="7" id="wk-n">다음 주</button></div></div><label class="row sm">주간 목표 편수 <input id="wtot" type="number" min="1" max="500" style="width:96px"><span class="mut">가이드 예시는 50편이며, 바꾸면 비율대로 나눕니다.</span></label><div id="wbody"></div></section>
+<section id="v-results" class="w" hidden><div class="row sp hd"><div><h2>성과</h2><p class="mut">집행한 지시서의 누적 수치를 합산해 계산합니다.</p></div><select id="r-ax" aria-label="기준" style="width:190px"><option value="dir">방향별</option><option value="fmt">형식별</option><option value="trig">첫 3초 트리거별</option><option value="hookType">후킹 유형별</option><option value="pro">상품별</option><option value="age">타깃 연령별</option></select></div><div id="rbody"></div></section>
+
+<style>
+#v-guide section{margin-top:44px}#v-guide h3{font-size:22px;margin-bottom:12px}.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px}.gl>div{border-top:1px solid var(--ln);padding-block:13px}
+details{border-top:1px solid var(--ln)}summary{padding:13px 0;font-weight:700;cursor:pointer;min-height:44px}details table{margin-bottom:16px}
+dialog{border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);width:min(720px,94vw);max-height:90dvh}dialog::backdrop{background:#0c0914b0}#dlg>div{padding:22px;display:grid;gap:14px}#dlg td:first-child{width:92px;color:var(--vt);font-weight:700}#dlg td{white-space:pre-wrap}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+</style>
+<section id="v-guide" class="w" hidden><h2>기획·제작 가이드 요약</h2><p class="mut">원본 「콘텐츠 기획·제작 실무 가이드」 30쪽의 기준표입니다. 점수와 추천도는 집행 전 전략 평가이므로 실제 성과로 검증하세요.</p><div id="gbody"></div></section>
+</main>
+<dialog id="dlg" aria-label="상세"><div></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="assets/platform.js"></script>
+<script>
+{
+/* ── 가이드 기준 데이터 ── */
+const DIR=[,
+['고민 공감형','공감','앗, 내 이야기인데','고민 제시 → 공감 유도 → 원인 설명 → 해결 방법 → 제품 등장','첫 3초에 소비자가 자신의 문제를 발견하게 합니다. 구매 전환용으로 효과적입니다.','매일 세안하는데 왜 블랙헤드는 그대로일까?',20],
+['효과 증명형','증명','정말 효과가 있었구나','결과 선공개 → 실험 과정 → 결과 재확인 → 제품 소개','효능 수치·전후 사진은 시험 결과와 매체별 광고 기준 안에서 씁니다.','클렌징 전후 모공을 100배 확대해 봤습니다',20],
+['상식 파괴형','상식','내가 잘못 알고 있었네','통념 제시 → 반전 또는 의문 → 과학적 근거 → 올바른 관리법','억지 반전이나 불안 과장은 브랜드 신뢰를 떨어뜨립니다.','뽀득뽀득한 세안이 무조건 좋을까요?',10],
+['성분 탐구형','성분','이런 성분이 있었어?','원료의 유래 · 발견 과정 · 작용 원리 · 배합 이유로 세분화','성분 설명에서 끝내지 않고 “왜 이 제품에 넣었는가”를 보여줍니다.','크림에 들어가는 세라마이드를 왜 클렌징 오일에 넣었을까?',10],
+['사용법·꿀팁형','사용법','나도 해봐야겠다','보자마자 직접 따라 하고 싶어지는가가 기준 (저장·공유 유도)','제품별 권장 사용법과 안전성이 확인된 범위에서 기획합니다.','같은 클렌징 오일도 이렇게 쓰면 달라집니다',10],
+['지식·정보형','지식','유용하니 저장해야겠다','매번 구매를 유도하지 않고 계정을 팔로우할 이유를 만들기','목표는 “팔로우하면 피부 지식이 쌓인다”는 인식입니다.','블랙헤드와 피지선 필라멘트의 차이',10],
+['비교·실험형','비교','차이가 확실하네','구매 직전의 선택 고민을 실험으로 해결 (예: 베스트셀러 vs 리뉴얼)','비교 조건을 같게 하고 불리한 결과를 임의로 빼지 않습니다.','클렌징 오일 5종, 유화 속도를 비교해 봤습니다',5],
+['리뷰·사회적 증거형','리뷰','다른 사람도 인정했네','부정 리뷰 → 개선 내역 공개','실제 고객 의견과 개선 내역이 뒷받침되어야 합니다.','재구매 고객들이 공통적으로 하는 말',5],
+['감각·비주얼형','감각','써보고 싶다','슬로모션 · 매크로 · ASMR로 제형 매력 보여주기','제품 개발 단계부터 숏폼에서 보여줄 장면을 설계합니다.','오일이 우윳빛으로 변하는 순간',5],
+['스토리·브랜드형','스토리','이 브랜드는 믿을 만하다','경쟁사가 따라 하기 어려운 브랜드 이야기 → 고정 시리즈','개발 배경, 대표 테스트, 연구원의 고민, 불만이 신제품이 된 과정 등','잘 팔리는 제품을 굳이 다시 개발한 이유',5]];
+const CAT={A:['이미지·정보 전달형','제품 이해 및 구매 전환',12],B:['인물·리뷰형','신뢰 및 공감 형성',10],C:['시연·실험형','효능 증명 및 구매 설득',8],D:['대화·인터뷰형','자연스러운 정보 전달',6],E:['드라마·스토리형','몰입과 감정적 공감',3],F:['애니메이션·그래픽형','시각적 차별화 및 원리 설명',4],G:['엔터테인먼트형','바이럴 및 브랜드 인지도',2],H:['감각·비주얼형','구매 욕구 및 브랜드 이미지',5]};
+const FMT=Object.fromEntries(`A01|상세페이지 요약형|USP·효능·성분을 한 화면에 압축|모공은 비우고, 피부장벽은 지키고
+A02|카드뉴스형|여러 장을 넘기며 정보 전달|클렌징할 때 흔히 하는 실수 5가지
+A03|인포그래픽형|수치·도표·일러스트 활용|세안 전후 피부 수분량 변화
+A04|매거진·기사형|뷰티 에디토리얼 스타일|요즘 클렌징 오일에 세라마이드가 들어가는 이유
+A05|SNS·메신저형|댓글·메모장·메시지 등 익숙한 화면 활용|친구에게 클렌징 오일을 추천하는 대화
+B01|인플루언서 영상형|크리에이터의 영향력과 전문성 활용|뷰티 인플루언서의 저녁 클렌징 루틴
+B02|UGC 셀프캠형|일반 소비자의 자연스러운 사용 후기 스타일|제가 이 제품을 계속 쓰는 이유
+B03|전문가 설명형|연구원·전문가의 전문 지식 활용|연구원이 설명하는 유화의 원리
+B04|브이로그·GRWM형|일상 속에 제품을 자연스럽게 노출|퇴근 후 메이크업 지우는 과정
+B05|언박싱·첫인상형|개봉부터 최초 사용까지 촬영|리뉴얼된 마녀공장 오일 첫 사용기
+C01|실험·테스트형|실제 실험을 통해 제품 특징 전달|워터프루프 메이크업 제거 실험
+C02|Before & After형|사용 전후 변화 시각화|동일 조건에서 촬영한 세안 전후 피부결
+C03|비교·대결형|두 가지 제품이나 방법을 비교|기존 오일과 리뉴얼 오일의 유화 속도
+C04|튜토리얼형|사용 과정을 단계별로 설명|클렌징 오일의 올바른 사용법 3단계
+C05|현미경·확대 촬영형|육안으로 보기 어려운 부분을 확대|세안 전후 모공 확대 촬영
+D01|친구 대화형|두 사람의 일상적인 대화|너 요즘 클렌징 뭐 써?
+D02|팟캐스트형|대담 프로그램의 하이라이트처럼 편집|화장품 연구원이 말하는 클렌징의 중요성
+D03|거리 인터뷰형|일반 소비자에게 질문하고 반응 촬영|클렌징 오일 고를 때 뭘 가장 중요하게 보세요?
+D04|질문·답변형|실제 댓글이나 질문에 답변|지성 피부도 오일을 사용해도 되나요?
+D05|토론·논쟁형|상반된 의견을 통해 관심 유도|클렌징 오일파 vs 클렌징 밤파
+E01|상황극형|일상적인 상황을 짧게 연출|회식 후 화장 지우기 귀찮은 직장인
+E02|숏드라마형|갈등과 반전이 있는 짧은 이야기|여행지에서 클렌징 제품을 두고 온 친구
+E03|웹툰형|캐릭터와 말풍선으로 스토리 전달|피부장벽을 지키려는 마녀 이야기
+E04|1인 다역형|한 사람이 여러 역할을 연기|과거의 나와 현재의 나의 세안 습관
+E05|다큐멘터리형|실제 개발 과정과 비하인드 공개|베스트셀러를 다시 개발한 이유
+F01|2D 애니메이션형|캐릭터와 일러스트를 활용|피지와 클렌징 오일의 만남
+F02|3D 메커니즘형|작용 원리를 입체적으로 구현|오일이 메이크업과 섞이고 유화되는 과정
+F03|모션그래픽형|텍스트·도형·수치를 움직이며 설명|핵심 성분 3가지와 각각의 역할
+F04|AI 가상모델형|가상 인물과 다양한 배경 활용|국가별 언어로 제품을 설명하는 가상 모델
+F05|스톱모션형|제품과 사물의 움직임을 연출|원료들이 모여 하나의 제품이 되는 과정
+G01|음악·공연형|노래·랩·뮤지컬로 메시지 전달|클렌징의 3단계를 담은 브랜드송
+G02|댄스·챌린지형|반복 가능한 동작과 음원 활용|펌핑·마사지·유화 동작 챌린지
+G03|밈·패러디형|유행하는 표현과 상황 활용|귀가 직후 세안하기까지의 내적 갈등
+G04|예능·게임형|게임·퀴즈·미션으로 구성|화장품 연구원의 블라인드 테스트
+G05|마술·퍼포먼스형|예상하지 못한 시각적 반전|메이크업이 사라지는 마술 퍼포먼스
+H01|ASMR형|소리와 질감을 중심으로 구성|오일 펌핑과 물이 섞이는 소리
+H02|제형·매크로형|질감과 물성 변화를 확대 촬영|투명한 오일이 우윳빛으로 변하는 순간
+H03|시네마틱형|영화적인 조명과 고급스러운 연출|프리미엄 스킨케어 브랜드 필름
+H04|초현실·CGI형|현실에서 보기 어려운 장면 구현|거대한 클렌징 오일이 등장하는 도심
+H05|트랜지션형|화면 전환과 변화를 활용|풀메이크업에서 세안 후 모습으로 전환`.split('\n').map(l=>{const[a,...r]=l.split('|');return[a,r]}));
+const TOP=[['B02',5,5,'높음','중'],['C01',5,5,'중간','중'],['A01',4,5,'매우 높음','최상'],['C03',5,5,'높음','중'],['B01',5,5,'중간','중'],['D01',5,4,'높음','높음'],['A02',4,4,'매우 높음','최상'],['H02',5,4,'높음','중'],['D02',4,4,'높음','높음'],['F02',5,4,'중간','높음'],['E03',4,3,'높음','최상'],['E01',5,3,'중간','높음']];
+const CH=['인스타 피드','릴스','페이스북','틱톡','유튜브 쇼츠'];
+const MED=[['상세페이지 요약형','◎△◎△△','A01'],['카드뉴스형','◎○◎○△','A02'],['인플루언서형','○◎○◎◎','B01'],['UGC형','○◎◎◎◎','B02'],['실험·비교형','◎◎◎◎◎','C01 C03'],['전문가형','○◎◎○◎','B03'],['대화·팟캐스트형','○◎◎◎◎','D01 D02'],['웹툰형','◎○◎○○','E03'],['애니메이션형','○◎○◎◎','F01 F02 F03'],['공연·챌린지형','△◎△◎◎','G01 G02'],['제형·ASMR형','○◎○◎◎','H01 H02'],['상황극형','△◎○◎◎','E01']];
+const TRG=[,'호기심','충격','반전','참신함','상식 파괴','재미·유머','엉뚱함·발상의 전환','부조화·의외성','과장·극단성','경쟁·승부','불안·경각심','손실 회피','긴급성','희소성','소외 불안(FOMO)','선망·동경','변신·개선 기대','즉각적인 보상','편리함·귀차니즘 해소','경제적 이익·가성비','공감·자기 관련성','사회적 증거·동조','권위·전문성','비밀·내부자 정보','논쟁·편 가르기','시각적 쾌감','해소감·카타르시스','혐오와 매혹','아름다움·심미성','긴장감·결말 기대'];
+const TG=['호기심과 인지적 자극','재미와 오락적 자극','불안과 손실 회피','욕망과 보상 심리','공감과 사회적 심리','감각과 본능적 자극'];
+const TT=[[21,5,4,5],[3,5,5,4],[1,5,5,3],[27,5,5,4],[2,5,4,3],[5,5,5,4],[26,5,5,4],[17,4,4,5],[7,5,4,3],[24,5,5,4]];
+const SLOT=[['0~3초','시선을 멈추게',[2,7,4,3,21]],['3~15초','끝까지 보게',[1,30,6,10,24]],['15~25초','사고 싶게',[17,23,22,19,27]]];
+const HT=['질문','명령','숫자','반전','경고','호기심'];
+const CTA=['구매','저장','공유','댓글','방문(클릭)'];
+const PUR=[['신규 고객 유입',[1,3,9],'3초 유지율, 신규 도달',17],['관심 및 신뢰 형성',[4,5,6],'저장률, 공유율, 팔로우 전환율',15],['구매 전환',[2,7,8],'CTR, CVR, CPA, ROAS',15],['브랜드 자산 축적',[10],'완주율, 브랜드 검색량 추이',3]];
+const ORG=[['검증된 콘텐츠의 변형·확장',60],['바이럴 성공 요소를 응용한 신규',30],['새 포맷 실험',10]];
+const SER=[['마녀의 실험실','실험·비교형','제품의 효능을 직접 검증'],['마녀의 피부상담소','대화·인터뷰형','소비자의 피부 고민 해결'],['마녀의 성분사전','카드뉴스·애니메이션형','화장품 성분의 원리와 특징'],['마녀의 뷰티툰','웹툰·숏애니메이션형','공감과 재미를 통한 정보 전달'],['마녀의 레시피','사용법·꿀팁형','제품 활용법과 스킨케어 조합'],['마녀의 비밀공장','다큐·브이로그형','연구개발 및 제품 탄생 과정'],['마녀의 ASMR','감각·비주얼형','제품의 제형과 감각적 매력']];
+const Q5=[['왜 멈춰야 하는가?','주목성'],['왜 계속 봐야 하는가?','몰입성'],['왜 나와 관련이 있는가?','공감성'],['왜 이 제품을 믿어야 하는가?','신뢰성'],['왜 지금 구매해야 하는가?','행동 유발성']];
+const RUL=['효능 표현은 완제품 시험 결과를 확보한 범위에서만 썼다','효능 수치·전후 사진을 매체별 광고 기준에 맞췄다','작용 원리 영상은 모식도임을 표시하고 시험 결과와 구분했다','비교 실험은 조건을 같게 하고 불리한 결과도 빼지 않았다','공포 마케팅과 허위 품절·마감 연출을 쓰지 않았다','실험 결과·판매 실적·희소성은 사실 확인을 마쳤다','사용법은 권장 사용법·안전성이 확인된 범위다','억지 반전과 불안 과장이 없다'];
+const STS=['기획','검수','제작','집행','완료'];
+
+/* ── 공통 ── */
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const opt=(a,v,f)=>(f!=null?`<option value="">${esc(f)}</option>`:'')+a.map(([k,n])=>`<option value="${esc(k)}"${String(k)===String(v??'')?' selected':''}>${esc(n)}</option>`).join('');
+const num=v=>Number(v)||0,won=n=>Math.round(n).toLocaleString('ko-KR');
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const mon=s=>{const d=s?new Date(s+'T00:00'):new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
+const md=s=>{const[,m,d]=s.split('-');return+m+'월 '+ +d+'일'};
+const uid=()=>'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let S={products:[],briefs:[],hooks:[]},loaded={},db,user,sample,dl,me=null,names={},people=[],canW=true,total=50,week=mon();
+let view='library',F=null,D=null,P=[],mine=false,busy='',delArm='';
+const blank=()=>({id:'',pro:'',age:'',skin:'',concern:'',buyer:'',dir:0,cat:'A',fmt:'',trig:[0,0,0],hookType:'',hook:'',s1:'',s2:'',s3:'',cta:'',ctaText:'',ch:[],len:'',usp:'',proof:'',series:'',org:'',due:'',own:'',st:'기획',link:'',memo:'',q:[0,0,0,0,0],r:[0,0,0,0,0,0,0,0]});
+const pro=id=>S.products.find(p=>p.id===id),pn=id=>pro(id)?.name||'상품 미정';
+const tgt=b=>[b.age,b.skin,b.concern,b.buyer].filter(Boolean).join(' · ');
+const tr=b=>(b.trig||[]).filter(Boolean).map(i=>TRG[i]).filter(Boolean).join(' → ');
+const pur=d=>PUR.find(p=>p[1].includes(+d));
+const dn=d=>DIR[d]?.[0]||'',fn=f=>FMT[f]?.[0]||'';
+const who=i=>i?names[i]||(i===me?'나':'팀원'):'담당 미정';
+const miss=b=>[['상품',b.pro],['타깃',tgt(b)],['방향',b.dir],['형식',b.fmt],['트리거',(b.trig||[]).some(Boolean)],['후킹',b.hook],['CTA',b.cta]].filter(x=>!x[1]).map(x=>x[0]);
+const chk=b=>[...(b.q||[]),...(b.r||[])].filter(Boolean).length;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)};
+const note=t=>{$('#note').hidden=!t;$('#note p').textContent=t||''};
+async function put(f){if(!db){toast('저장소에 연결되지 않아 저장할 수 없습니다');return false}
+ try{await f();return true}catch(e){if(e?.code==='invalid_argument'){toast('저장 권한이 없습니다. 관리자에게 팀 암호를 확인하세요')}else if(e?.code==='quota_exceeded')toast('저장 공간이 가득 찼습니다');else toast('저장하지 못했습니다. 잠시 후 다시 시도하세요');return false}}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했습니다')}catch{toast('복사하지 못했습니다')}}
+
+/* ── 라이브러리 ── */
+const flt=()=>{const q=$('#q').value.trim().toLowerCase(),p=$('#f-pro').value,d=$('#f-dir').value,c=$('#f-cat').value,s=$('#f-st').value;
+ return S.briefs.filter(b=>(!p||b.pro===p)&&(!d||b.dir==d)&&(!c||(b.fmt||'')[0]===c)&&(!s||b.st===s)&&(!mine||(me&&b.own===me))&&(!q||[b.hook,tgt(b),b.s1,b.s2,b.s3,b.memo,pn(b.pro),dn(b.dir),fn(b.fmt),tr(b)].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.at||0)-(a.at||0))};
+function selects(){const k=(s,h)=>{const e=$(s),v=e.value;e.innerHTML=h;e.value=v;if(e.selectedIndex<0)e.value=''};
+ k('#f-pro',opt(S.products.map(p=>[p.id,p.name]),'','모든 상품'));if(!$('#f-dir').options.length){k('#f-dir',opt(DIR.slice(1).map((d,i)=>[i+1,d[0]]),'','모든 방향'));k('#h-dir',$('#f-dir').innerHTML);k('#f-cat',opt(Object.entries(CAT).map(([a,c])=>[a,c[0]]),'','모든 형식'));k('#f-st',opt(STS.map(s=>[s,s]),'','모든 상태'))}}
+const card=b=>`<button class="card" data-a="dlg" data-k="brief" data-id="${esc(b.id)}"><span class="row"><span class="tag">${esc(b.st||'기획')}</span>${b.src?`<span class="tag">가이드 예시</span>`:''}<span class="sm mut">${esc(pn(b.pro))}</span></span><strong>${esc(b.hook||'후킹 미작성')}</strong><span class="sm">${esc([dn(b.dir),fn(b.fmt)].filter(Boolean).join(' · ')||'방향·형식 미정')}</span>${tr(b)?`<span><span class="tag l">${esc(tr(b))}</span></span>`:''}<span class="sm mut">${esc(tgt(b)||'타깃 미정')}</span><span class="row sp sm mut ft"><span>${esc(who(b.own))}</span><span>${miss(b).length?esc(miss(b).join(', '))+' 비어 있음':b.due?esc(md(b.due)):'점검 '+chk(b)+'/13'}</span></span></button>`;
+function library(){selects();const fp=$('#f-pro').value,fd=$('#f-dir').value;
+ $('#matrix').innerHTML=S.products.map(p=>{const bs=S.briefs.filter(b=>b.pro===p.id);return`<div class="pr"><button class="pn" data-a="fp" data-id="${esc(p.id)}" aria-pressed="${fp===p.id}">${esc(p.name)}<small>지시서 ${bs.length}편</small></button><div class="cs">${DIR.slice(1).map((d,i)=>{const n=bs.filter(b=>b.dir==i+1).length;return`<button class="c n${Math.min(n,3)}" data-a="cell" data-id="${esc(p.id)}" data-d="${i+1}" data-n="${n}" aria-pressed="${!!n&&fp===p.id&&fd==i+1}" aria-label="${esc(p.name)} ${d[0]} ${n?n+'편 보기':'새로 만들기'}">${d[1]}<b>${n||'+'}</b></button>`}).join('')}</div></div>`}).join('')||`<div class="row" style="padding-block:18px"><p>${loaded.products?'아직 등록된 상품이 없습니다.':'불러오는 중입니다'}</p>${loaded.products?'<button class="b l" data-a="dlg" data-k="product">첫 상품 추가</button>':''}</div>`;
+ const l=flt();$('#count').textContent=loaded.briefs?`지시서 ${l.length}편`:'';$('#mine').setAttribute('aria-pressed',mine);$('#mine').classList.toggle('p',mine);
+ $('#list').innerHTML=l.slice(0,300).map(card).join('')||(loaded.briefs?`<div class="empty"><h3>${S.briefs.length?'조건에 맞는 지시서가 없습니다':'첫 지시서를 만들어 보세요'}</h3><button class="b p" data-a="new">새 지시서</button></div>`:'')}
+
+/* ── 지시서 만들기 ── */
+const o=(a,v,on,h,x='')=>`<button type="button" class="o" id="o-${a}-${v}" data-a="${a}" data-v="${esc(v)}" ${x} aria-pressed="${!!on}">${h}</button>`;
+const inp=(k,l,ph='',t='text')=>`<label class="f">${l}<input id="i-${k}" data-f="${k}" type="${t}" value="${esc(F[k])}" placeholder="${esc(ph)}"></label>`;
+const ta=(k,l,ph='')=>`<label class="f">${l}<textarea id="i-${k}" data-f="${k}" placeholder="${esc(ph)}">${esc(F[k])}</textarea></label>`;
+const med=f=>MED.find(m=>m[2].includes(f));
+const lk=u=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--vt)">${esc(u)}</a>`:esc(u||'');
+const pBox=()=>{const p=pro(F.pro);return p?.url?`<b>상품페이지</b> ${lk(p.url)}`:''};
+const preview=()=>{const r=[['상품',F.pro&&pn(F.pro)],['타깃',tgt(F)],['방향',dn(F.dir)],['형식',fn(F.fmt)],['심리',tr(F)],['후킹',F.hook],['CTA',[F.cta,F.ctaText].filter(Boolean).join(' · ')],['KPI',pur(F.dir)?.[2]]];const n=7-miss(F).length;
+ return`<h3>${n===7?'제작 지시서 완성':`${n}/7 채움`}</h3><dl>${r.map(([k,v])=>`<dt>${k}</dt><dd class="${v?'':'no'}">${esc(v||'비어 있음')}</dd>`).join('')}</dl><div class="row" style="margin-top:18px"><button class="b l" id="save" data-a="save" ${busy==='save'?'disabled':''}>${F.id?'변경 저장':'라이브러리에 저장'}</button><button class="b" id="reset" data-a="reset" style="background:none;color:#fff;border-color:#5b5273">${F.id?'편집 취소':'비우기'}</button></div>`};
+const aiB=(k,t)=>sample?`<button type="button" class="b" id="ai-${k}" data-a="ai" data-k="${k}" ${busy?'disabled':''}>${busy===k?'작성 중입니다':t}</button>`:'';
+function form(){if(!F)F=blank();const d=DIR[F.dir],m=F.fmt&&med(F.fmt),tp=TOP.findIndex(t=>t[0]===F.fmt),hk=S.hooks.filter(h=>F.dir&&h.dir==F.dir).sort((a,b)=>!!b.std-!!a.std).slice(0,6),ac=document.activeElement?.id,y=scrollY;
+$('#form').innerHTML=`<h2>${F.id?'지시서 편집':'지시서 만들기'}</h2>
+${sample&&!F.id?`<div class="ai"><div><h3>AI 조합 추천</h3><p class="sm mut">상품을 고르면 기존 지시서와 겹치지 않는 조합 5개를 제안합니다. 효능·수치는 저장 전에 꼭 확인하세요.</p></div><div class="g2"><label class="f">상품<select id="ai-pro" data-f="pro">${opt(S.products.map(p=>[p.id,p.name]),F.pro,'상품 선택')}</select></label><label class="f">요청 사항<input id="ai-ask" data-f="ask" value="${esc(F.ask||'')}" placeholder="예: 핵심 USP, 겨울철 건성 피부 위주, 릴스용"></label></div><div>${aiB('set','조합 5개 추천받기')}</div>${P.map((p,i)=>`<div class="pp"><h3>${esc(p.hook)}</h3><p class="sm">${esc([dn(p.dir),fn(p.fmt),tr(p)].join(' · '))}</p><p class="sm mut">${esc(tgt(p))}</p><div class="row"><button class="b" id="pu-${i}" data-a="puse" data-i="${i}">가져와서 다듬기</button><button class="b" id="ps-${i}" data-a="psave" data-i="${i}">바로 저장</button></div></div>`).join('')}</div>`:''}
+<div class="lay"><div>
+<div class="st"><h3>상품과 타깃</h3><label class="f">상품<select id="i-pro" data-f="pro">${opt(S.products.map(p=>[p.id,p.name]),F.pro,'상품 선택')}</select></label>${pBox()?`<p class="tip" id="pbox">${pBox()}</p>`:''}<div class="g2">${inp('age','연령·성별','예: 25~34세 여성')}${inp('skin','피부 타입','예: 건성, 민감성')}${inp('concern','고민','예: 세안 후 당김')}<label class="f">구매 경험<select id="i-buyer" data-f="buyer">${opt([['신규 고객','신규 고객'],['재구매 고객','재구매 고객']],F.buyer,'선택 안 함')}</select></label></div></div>
+<div class="st"><h3>방향: 무엇을 이야기할까</h3><div class="op">${DIR.slice(1).map((x,i)=>o('dir',i+1,F.dir==i+1,`${x[0]}<small>“${x[2]}”</small>`)).join('')}</div>${d?`<p class="tip"><b>제작 공식</b> ${d[3]}<br><b>주의</b> ${d[4]}</p>`:''}</div>
+<div class="st"><h3>형식: 어떻게 보여줄까</h3><div class="ch">${Object.entries(CAT).map(([k,c])=>o('cat',k,F.cat===k,c[0])).join('')}</div><div class="op">${Object.entries(FMT).filter(([k])=>k[0]===F.cat).map(([k,f])=>o('fmt',k,F.fmt===k,`${f[0]}<small>${f[1]}</small>`)).join('')}</div>${F.fmt?`<p class="tip"><b>적용 예시</b> ${esc(FMT[F.fmt][2])}${tp>=0?`<br><b>우선 표준화 ${tp+1}순위</b> 후킹력 ${TOP[tp][1]}, 구매 설득력 ${TOP[tp][2]}, 제작 효율 ${TOP[tp][3]}, AI 활용도 ${TOP[tp][4]}`:''}</p>`:''}
+<p class="f sm"><b>매체</b> ${m?'◎ 우선 추천 · ○ 활용 추천 · △ 선별적 활용':F.fmt?'이 형식은 가이드에 매체 적합도가 없습니다':''}</p><div class="ch">${CH.map((c,i)=>o('ch',i,F.ch.includes(c),`${c} ${m?m[1][i]:''}`)).join('')}</div></div>
+<div class="st"><h3>트리거: 어떤 심리를 자극할까</h3><p class="mut sm">구간마다 역할이 다른 심리를 하나씩 고릅니다.</p>${SLOT.map((s,i)=>`<div><label class="f">${s[0]} · ${s[1]}<select id="i-t${i}" data-t="${i}"><option value="0">선택</option>${TG.map((g,j)=>`<optgroup label="${g}">${opt(TRG.slice(j*5+1,j*5+6).map((t,k)=>[j*5+k+1,t]),F.trig[i])}</optgroup>`).join('')}</select></label><div class="ch" style="margin-top:6px">${s[2].map(t=>o('trig',i+'-'+t,F.trig[i]==t,TRG[t])).join('')}</div></div>`).join('')}${F.trig.some(t=>t>10&&t<16)?'<p class="tip">불안과 손실 회피 영역은 공포 마케팅, 허위 품절, 마감 연출로 쓰지 않습니다.</p>':''}</div>
+<div class="st"><h3>후킹: 첫 3초</h3><div class="ch">${HT.map(h=>o('ht',h,F.hookType===h,h)).join('')}</div>${ta('hook','첫 3초 카피',d?'예: '+d[5]:'소비자가 자신의 문제를 발견하게 하는 한 문장')}<div class="row">${aiB('hooks','AI 후킹 제안')}${F.hook?'<button class="b" id="hk-keep" data-a="hkeep">이 후킹을 모음에 저장</button>':''}</div>${(F.sug||[]).length?`<div class="op">${F.sug.map((h,i)=>o('sug',i,F.hook===h.text,`${esc(h.text)}<small>${esc(h.type)}</small>`)).join('')}</div>`:''}${hk.length?`<p class="sm"><b>후킹 모음에서 고르기</b></p><div class="op">${hk.map(h=>o('hk',h.id,F.hook===h.text,`${esc(h.text)}<small>${h.std?'팀 표준':esc(h.type||'')}</small>`)).join('')}</div>`:''}
+${ta('s1','첫 장면 (0~3초)','화면과 자막')}${ta('s2','중간 장면 (3~15초)')}${ta('s3','마지막 장면 (15~25초)')}<div>${aiB('scenes','AI 장면 초안')}</div></div>
+<div class="st"><h3>CTA: 어떤 행동을 유도할까</h3><div class="ch">${CTA.map(c=>o('cta',c,F.cta===c,c)).join('')}</div>${inp('ctaText','CTA 문구','예: 제품 상세 보기')}${pur(F.dir)?`<p class="tip"><b>${pur(F.dir)[0]}</b> 핵심 KPI: ${pur(F.dir)[2]}</p>`:''}</div>
+<div class="st"><h3>제작 정보</h3><div class="g2">${inp('usp','핵심 USP','예: 세정과 피부장벽 보호')}${inp('proof','증명 방식','예: 세안 전후 인체적용시험')}${inp('len','길이·규격','예: 20초, 9:16')}<label class="f">고정 시리즈<select id="i-series" data-f="series">${opt(SER.map(s=>[s[0],s[0]]),F.series,'해당 없음')}</select></label><label class="f">제작 구분<select id="i-org" data-f="org">${opt(ORG.map((x,i)=>[i+1,x[0]]),F.org,'선택')}</select></label>${inp('due','제작 예정일','','date')}<label class="f">담당자<select id="i-own" data-f="own">${opt(own(),F.own,'미정')}</select></label>${user?'<label class="f">담당자 찾기<input id="own-q" type="search" placeholder="이름을 입력하면 담당자 목록에 표시"></label>':''}<label class="f">상태<select id="i-st" data-f="st">${opt(STS.map(s=>[s,s]),F.st)}</select></label></div>${inp('link','소재·레퍼런스 링크','https://','url')}${ta('memo','제작 메모')}</div>
+<div class="st"><h3>제작 전 점검</h3><div>${Q5.map((q,i)=>`<label class="ck"><input type="checkbox" id="q${i}" data-q="${i}" ${F.q[i]?'checked':''}><span>${q[0]} <span class="mut">${q[1]}</span></span></label>`).join('')}</div><p class="sm"><b>표현·광고 기준</b> 해당 없는 항목도 확인했으면 체크합니다.</p><div>${RUL.map((q,i)=>`<label class="ck"><input type="checkbox" id="r${i}" data-r="${i}" ${F.r[i]?'checked':''}><span>${q}</span></label>`).join('')}</div></div>
+</div><aside class="pv" id="pv">${preview()}</aside></div>`;
+ scrollTo(0,y);if(ac)document.getElementById(ac)?.focus({preventScroll:true});draft()}
+const own=()=>{const m=new Map();if(me)m.set(me,(names[me]||'나')+(names[me]?' (나)':''));people.forEach(p=>{if(!m.has(p.id))m.set(p.id,p.name||'팀원')});if(F.own&&!m.has(F.own))m.set(F.own,who(F.own));return[...m]};
+const draft=()=>{$('#pv')&&($('#pv').innerHTML=preview());try{F&&!F.id&&localStorage.setItem('draft',JSON.stringify(F))}catch{}};
+const clean=f=>{const{ask,sug,cat,base,id,...r}=f;return r};
+async function save(){if(!F.pro){toast('상품을 먼저 고르세요');$('#i-pro').focus();return}
+ const open=(F.st==='제작'||F.st==='집행'||F.st==='완료')&&F.q.some(x=>!x);busy='save';draft();const c=clean(F);let ok,id=F.id;
+ if(id){const ch={};for(const k in c)if(JSON.stringify(c[k])!==JSON.stringify(F.base?.[k]))ch[k]=c[k];ch.at=Date.now();ch.ub=me||'';ok=await put(()=>db.doc('briefs/'+id).update(ch))}
+ else{id=uid();ok=await put(()=>db.doc('briefs/'+id).set({...c,at:Date.now(),ct:Date.now(),by:me||''}))}
+ busy='';if(!ok){draft();return}try{localStorage.removeItem('draft')}catch{}F=blank();P=[];toast(open?'저장했습니다. 제작 전 점검 5가지가 아직 끝나지 않았습니다':'저장했습니다');go('library')}
+const edit=(b,copy)=>{const x=JSON.parse(JSON.stringify(b));F={...blank(),...x,cat:(x.fmt||'A')[0]};delete F.src;F.q=[...F.q];if(copy){F.id='';for(const k of['at','ct','by','ub','perf','act','code'])delete F[k];F.st='기획';F.org='1';F.q=[0,0,0,0,0];F.r=[0,0,0,0,0,0,0,0];F.due='';F.link=''}else F.base=clean(JSON.parse(JSON.stringify(F)));$('#dlg').close();go('create');form();scrollTo(0,0)};
+
+/* ── AI ── */
+const ctx=()=>{const p=pro(F.pro)||{};return`당신은 한국 스킨케어 브랜드 마녀공장의 숏폼 광고 콘텐츠 기획자다. 한국어로 쓴다.
+상품: ${JSON.stringify({이름:p.name||'미정',상품페이지:p.url,USP:F.usp,증명방식:F.proof})}
+링크는 열어볼 수 없으니 내용을 아는 것처럼 쓰지 않는다.
+표현 기준: 증명방식에 없는 효능·수치·판매실적·시험결과를 지어내지 않는다. 의약품처럼 치료·개선을 단정하지 않는다. 공포 마케팅, 허위 품절·마감 연출, 억지 반전을 쓰지 않는다. USP가 비어 있으면 확인되지 않은 성분이나 특징을 단정하지 않는다.
+후킹은 말하듯 짧고 구체적으로 40자 이내. 첫 3초에 자기 문제나 궁금증을 발견하게 한다.`};
+async function ai(k){if(k==='set'&&!F.pro){toast('상품을 먼저 고르세요');return}busy=k;form();const now=F;
+ const cur=JSON.stringify({타깃:tgt(F),방향:dn(F.dir),제작공식:DIR[F.dir]?.[3],형식:fn(F.fmt),심리:tr(F),후킹유형:F.hookType,후킹:F.hook,CTA:F.cta,길이:F.len});
+ try{if(k==='hooks'){const r=await sample.json(`${ctx()}\n기획: ${cur}\n서로 다른 첫 3초 후킹 6개를 JSON 배열로만 답한다: [{"type":"${HT.join('|')} 중 하나","text":"카피"}]`);if(F===now)F.sug=(Array.isArray(r)?r:[]).filter(x=>x?.text).slice(0,6).map(x=>({type:String(x.type||''),text:String(x.text)}))}
+ else if(k==='scenes'){const r=await sample.json(`${ctx()}\n기획: ${cur}\n장면 3개의 화면 연출과 자막을 각 2문장 이내로 쓴다. JSON으로만: {"s1":"0~3초","s2":"3~15초","s3":"15~25초"}`);if(F===now){let kept=0;for(const s of['s1','s2','s3'])if(r?.[s]){if(F[s])kept++;else F[s]=String(r[s])}if(kept)toast('이미 적은 장면은 그대로 두었습니다')}}
+ else{const ex=S.briefs.filter(b=>b.pro===F.pro).slice(0,60).map(b=>[dn(b.dir),fn(b.fmt),b.hook]);const r=await sample.json(`${ctx()}\n요청: ${F.ask||'없음'}\n이미 있는 조합(피할 것): ${JSON.stringify(ex)}\n방향 번호: ${DIR.slice(1).map((d,i)=>i+1+' '+d[0]).join(', ')}\n형식 코드: ${Object.entries(FMT).map(([a,f])=>a+' '+f[0]).join(', ')}\n트리거 번호: ${TRG.slice(1).map((t,i)=>i+1+' '+t).join(', ')}\n방향과 형식이 서로 다른 지시서 5개를 JSON 배열로만 답한다. trig는 [0~3초 시선, 3~15초 몰입, 15~25초 구매] 순서의 트리거 번호 3개다: [{"age":"연령·성별","skin":"피부 타입","concern":"고민","dir":1,"fmt":"B02","trig":[21,1,17],"hookType":"${HT.join('|')}","hook":"","s1":"","s2":"","s3":"","cta":"${CTA.join('|')}","ctaText":""}]`);
+  const s=v=>typeof v==='string'?v:'';P=(Array.isArray(r)?r:[]).filter(x=>x&&DIR[x.dir]&&FMT[x.fmt]&&x.hook).slice(0,5).map(x=>({...blank(),pro:now.pro,age:s(x.age),skin:s(x.skin),concern:s(x.concern),dir:+x.dir,fmt:x.fmt,cat:x.fmt[0],trig:[0,1,2].map(i=>TRG[x.trig?.[i]]?+x.trig[i]:0),hookType:HT.includes(x.hookType)?x.hookType:'',hook:s(x.hook),s1:s(x.s1),s2:s(x.s2),s3:s(x.s3),cta:CTA.includes(x.cta)?x.cta:'',ctaText:s(x.ctaText)}));if(!P.length)toast('제안을 만들지 못했습니다. 다시 시도하세요')}
+ }catch(e){if(e?.code==='not_granted'){sample=null;toast('이 화면에서는 AI 제안을 쓸 수 없습니다')}else toast(e?.code==='ai'?e.message:e?.code==='rate_limited'?'요청이 많습니다. 잠시 후 다시 시도하세요':'AI 제안을 받지 못했습니다. 다시 시도하세요')}
+ busy='';if(view==='create')form()}
+
+/* ── 상품·후킹 ── */
+const canDel=()=>canW;
+function products(){$('#plist').innerHTML=S.products.map(p=>`<div><div><h3>${esc(p.name)}</h3><p class="sm ${p.url?'':'mut'}">${p.url?lk(p.url):'상품페이지 링크가 없습니다'}</p></div><div class="row"><button class="b" data-a="dlg" data-k="product" data-id="${esc(p.id)}">${p.url?'수정':'링크 넣기'}</button><button class="b p" data-a="newp" data-id="${esc(p.id)}">지시서 만들기</button></div></div>`).join('')||'<div class="empty"><h3>상품을 추가하면 상품별 현황판이 생깁니다</h3></div>'}
+function hooks(){const d=$('#h-dir').value,s=$('#h-std').checked,n=S.hooks.filter(h=>h.std).length;$('#stdn').textContent=`현재 ${n}개 선정`;
+ $('#hlist').innerHTML=S.hooks.filter(h=>(!d||h.dir==d)&&(!s||h.std)).sort((a,b)=>!!b.std-!!a.std||a.dir-b.dir).slice(0,300).map(h=>`<div><div><h3>${esc(h.text)}</h3><p class="sm mut">${esc([dn(h.dir),h.type&&h.type+'형',h.src&&'가이드 예시'].filter(Boolean).join(' · '))}</p></div><div class="row"><button class="b ${h.std?'l':''}" data-a="std" data-id="${esc(h.id)}" aria-pressed="${!!h.std}">${h.std?'팀 표준':'표준으로'}</button><button class="b" data-a="dlg" data-k="hook" data-id="${esc(h.id)}">수정</button><button class="b" data-a="usehook" data-id="${esc(h.id)}">이걸로 기획</button></div></div>`).join('')||'<div class="empty"><h3>해당하는 후킹이 없습니다</h3></div>'}
+
+/* ── 주간·성과 ── */
+const share=(w)=>{const s=w.reduce((a,b)=>a+b,0),r=w.map(x=>x/s*total),f=r.map(Math.floor);let k=total-f.reduce((a,b)=>a+b,0);r.map((x,i)=>[x-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,k).forEach(x=>f[x[1]]++);return f};
+const bar=(n,v,t,s='')=>`<div class="br"><div class="row sp"><span>${n}</span><b>${v} / ${t}</b></div>${s?`<p class="sm mut">${s}</p>`:''}<div class="t"><i class="${v>=t?'ok':''}" style="width:${t?Math.min(100,v/t*100):v?100:0}%"></i></div></div>`;
+function weekly(){const e=new Date(week+'T00:00');e.setDate(e.getDate()+6);$('#wkl').textContent=`${md(week)} ~ ${md(ymd(e))}`;if(document.activeElement!==$('#wtot'))$('#wtot').value=total;
+ const l=S.briefs.filter(b=>b.due&&mon(b.due)===week),nd=S.briefs.filter(b=>!b.due&&b.st!=='완료').length,a=share(PUR.map(p=>p[3])),c=share(Object.values(CAT).map(x=>x[2])),g=share(ORG.map(x=>x[1]));
+ $('#wbody').innerHTML=`<div class="wk"><div><h3>목적별 (${l.length} / ${total}편)</h3>${PUR.map((p,i)=>bar(p[0],l.filter(b=>p[1].includes(+b.dir)).length,a[i],p[1].map(d=>DIR[d][1]).join(' · ')+' / KPI '+p[2])).join('')}</div><div><h3>형식별</h3>${Object.entries(CAT).map(([k,x],i)=>bar(x[0],l.filter(b=>(b.fmt||'')[0]===k).length,c[i])).join('')}</div><div><h3>제작 구분</h3>${ORG.map((x,i)=>bar(`${x[0]} ${x[1]}%`,l.filter(b=>b.org==i+1).length,g[i])).join('')}</div></div>${nd?`<p class="tip" style="margin-bottom:18px">제작 예정일이 없는 지시서가 ${nd}편 있습니다. 예정일을 넣어야 주간 집계에 잡힙니다.</p>`:''}<div class="cards">${l.sort((a,b)=>a.due<b.due?-1:1).map(card).join('')}</div>`}
+const calc=x=>({ctr:x.imp?x.clk/x.imp*100:null,cvr:x.clk?x.buy/x.clk*100:null,cpa:x.buy?x.cost/x.buy:null,roas:x.cost?x.rev/x.cost*100:null});
+const pc=v=>v==null?'-':v.toFixed(2)+'%',rs=v=>v==null?'-':Math.round(v).toLocaleString('ko-KR')+'%';
+function results(){const ax=$('#r-ax').value,l=S.briefs.filter(b=>b.perf&&Object.values(b.perf).some(num)),g={};
+ for(const b of l){const k=({dir:dn(b.dir),fmt:fn(b.fmt),trig:TRG[b.trig?.[0]],hookType:b.hookType,pro:pn(b.pro),age:b.age})[ax]||'미지정',x=g[k]??={n:0,imp:0,clk:0,buy:0,cost:0,rev:0};x.n++;for(const f of['imp','clk','buy','cost','rev'])x[f]+=num(b.perf[f])}
+ const rows=Object.entries(g).map(([k,x])=>[k,x,calc(x)]).sort((a,b)=>(b[2].roas??-1)-(a[2].roas??-1)),mx=Math.max(1,...rows.map(r=>r[2].roas||0));
+ const su=RM&&window.LIBRARY.sheetUrl(),top=/^https:\/\//.test(su||'')?`<div class="tip row sp" style="margin-bottom:18px"><span>기간별 분석과 차트는 스프레드시트의 대시보드 탭에서 봅니다.</span><a class="b p" style="text-decoration:none" href="${esc(su)}" target="_blank" rel="noopener">시트 대시보드 열기</a></div>`:'';
+ $('#rbody').innerHTML=top+(rows.length?`<div class="scroll"><table><thead><tr><th>구분</th><th class="n">편수</th><th class="n">CTR</th><th class="n">CVR</th><th class="n">CPA</th><th class="n">광고비</th><th class="n">ROAS</th></tr></thead><tbody>${rows.map(([k,x,c])=>`<tr><td style="min-width:150px">${esc(k)}<div class="br" style="padding:0"><div class="t" style="height:8px"><i style="width:${(c.roas||0)/mx*100}%"></i></div></div></td><td class="n">${x.n}</td><td class="n">${pc(c.ctr)}</td><td class="n">${pc(c.cvr)}</td><td class="n">${c.cpa==null?'-':won(c.cpa)+'원'}</td><td class="n">${won(x.cost)}원</td><td class="n"><b>${rs(c.roas)}</b></td></tr>`).join('')}</tbody></table></div><p class="sm mut" style="margin-top:12px">막대는 ROAS 비교입니다. 편수가 적은 조합은 우연일 수 있으니 더 테스트한 뒤 판단하세요.</p>`:`<div class="empty"><h3>아직 입력된 성과가 없습니다</h3><p>${RM?'광고명에 콘텐츠 코드(예: MC0001)를 넣어 집행하면 성과가 자동으로 연결됩니다.':'지시서를 열어 성과 입력을 누르면 방향·형식·트리거별 ROAS가 여기에 쌓입니다.'}</p><a class="b" href="#library" style="text-decoration:none;color:inherit">라이브러리로</a></div>`)}
+
+/* ── 가이드 ── */
+const tb=(h,r)=>`<div class="scroll"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function guide(){if($('#gbody').innerHTML)return;$('#gbody').innerHTML=`<section><h3>방향 10가지와 제작 공식</h3>${tb(['방향','제작 공식','주의','비중'],DIR.slice(1).map(d=>[`<b>${d[0]}</b>`,d[3],d[4],'비중 '+d[6]+'%']))}</section>
+<section><h3>형식 40가지</h3>${Object.entries(CAT).map(([k,c])=>`<details><summary>${c[0]} <span class="mut sm">${c[1]}</span></summary>${tb(['형식','특징','적용 예시'],Object.entries(FMT).filter(x=>x[0][0]===k).map(([a,f])=>[`${f[0]}`,f[1],f[2]]))}</details>`).join('')}</section>
+<section><h3>먼저 표준화할 12가지 형식</h3><div class="scroll"><table><thead><tr><th>형식</th><th class="n">후킹력</th><th class="n">설득력</th><th>제작 효율</th><th>AI 활용</th></tr></thead><tbody>${TOP.map((t,i)=>`<tr><td>${i+1}. ${FMT[t[0]][0]}</td><td class="n">${t[1]}</td><td class="n">${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td></tr>`).join('')}</tbody></table></div></section>
+<section><h3>매체별 적합도</h3><p class="mut sm">◎ 우선 추천 · ○ 활용 추천 · △ 선별적 활용</p><div class="scroll"><table><thead><tr><th>형식</th>${CH.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${MED.map(m=>`<tr><td style="min-width:120px">${m[0]}</td>${[...m[1]].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+<section><h3>우선 테스트할 트리거 10가지</h3><div class="scroll"><table><thead><tr><th>트리거</th><th class="n">스크롤 정지</th><th class="n">시청 지속</th><th class="n">구매 전환</th></tr></thead><tbody>${TT.map((t,i)=>`<tr><td>${i+1}. ${TRG[t[0]]}</td><td class="n">${t[1]}</td><td class="n">${t[2]}</td><td class="n">${t[3]}</td></tr>`).join('')}</tbody></table></div><p class="tip" style="margin-top:12px">조회수 심리와 구매 심리는 다릅니다. 재미와 충격으로 얻은 조회수가 구매로 이어지지 않을 수 있습니다.</p></section>
+<section><h3>고정 시리즈 7개</h3><div class="gl">${SER.map(s=>`<div><b>${s[0]}</b><p class="sm mut">${s[1]}</p><p>${s[2]}</p></div>`).join('')}</div></section>
+<section><h3>표현·광고 기준</h3><div class="gl">${RUL.map(r=>`<div>${r}</div>`).join('')}</div></section>`}
+
+/* ── 대화창 ── */
+const RM=window.LIBRARY?.remote;
+const rows=b=>[['콘텐츠 코드',b.code],['상품',pn(b.pro)],['상품페이지',pro(b.pro)?.url],['타깃',tgt(b)],['방향',dn(b.dir)],['형식',fn(b.fmt)],['심리',tr(b)],['후킹',b.hook&&b.hook+(b.hookType?` (${b.hookType}형)`:'')],['첫 장면',b.s1],['중간',b.s2],['마지막',b.s3],['CTA',[b.cta,b.ctaText].filter(Boolean).join(' · ')],['KPI',pur(b.dir)?.[2]],['USP',b.usp],['증명 방식',b.proof],['매체',(b.ch||[]).join(', ')],['길이·규격',b.len],['시리즈',b.series],['예정일',b.due],['담당',b.own?who(b.own):''],['링크',b.link],['메모',b.memo]].filter(r=>r[1]);
+const di=(k,l,ph='',t='text')=>`<label class="f">${l}<input id="d-${k}" data-d="${k}" type="${t}" ${t==='number'?'min="0" step="any"':''} value="${esc(D.v[k])}" placeholder="${esc(ph)}"></label>`;
+const cls='<button class="b" data-a="close" id="d-close">닫기</button>',del=()=>canDel()&&D.id?`<button class="b d" id="d-del" data-a="del">${delArm===D.id?'한 번 더 누르면 삭제':'삭제'}</button>`:'';
+function dialog(){const e=$('#dlg>div');let h='';
+ if(D.k==='brief'){const b=S.briefs.find(x=>x.id===D.id);if(!b){$('#dlg').close();return}const p=b.perf,c=p&&calc(Object.fromEntries(['imp','clk','buy','cost','rev'].map(k=>[k,num(p[k])]))),m=miss(b);
+  h=`<div class="row sp"><h2>${esc(b.hook||'후킹 미작성')}</h2>${cls}</div><div class="row"><label class="row sm">상태<select id="d-st" data-a2="st" style="width:120px">${opt(STS.map(s=>[s,s]),b.st)}</select></label><span class="tag">점검 ${chk(b)}/13</span>${m.length?`<span class="tag">${esc(m.join(', '))} 비어 있음</span>`:''}</div><table><tbody>${rows(b).map(([k,v])=>`<tr><td>${k}</td><td>${k==='링크'||k==='상품페이지'?lk(v):esc(v)}</td></tr>`).join('')}</tbody></table>${c?`<p class="tip">CTR ${pc(c.ctr)}, CVR ${pc(c.cvr)}, CPA ${c.cpa==null?'-':won(c.cpa)+'원'}, ROAS ${rs(c.roas)}${p.r3?', 3초 유지율 '+esc(p.r3)+'%':''}${b.act?`<br><b>후속 조치</b> ${esc(b.act)}`:''}</p>`:''}<div class="row"><button class="b p" data-a="edit">편집</button><button class="b" data-a="dup">변형 만들기</button><button class="b" data-a="cp">지시서 복사</button><button class="b" data-a="perf">${RM?'후속 조치':'성과 입력'}</button>${b.code?'<button class="b" data-a="cpc">코드 복사</button>':''}${del()}</div>`}
+ if(D.k==='perf')h=`<div class="row sp"><h2>${RM?'후속 조치':'성과 입력'}</h2>${cls}</div><p class="mut sm">${RM?'성과 수치는 스프레드시트의 광고 데이터에서 자동으로 가져옵니다.':'누적 수치를 넣으면 CTR·CVR·CPA·ROAS를 계산합니다.'}</p><div class="g2">${RM?'':`${di('imp','노출','','number')}${di('clk','클릭','','number')}${di('buy','구매','','number')}${di('cost','광고비(원)','','number')}${di('rev','매출(원)','','number')}${di('view','조회수','','number')}${di('r3','3초 유지율(%)','','number')}${di('sv','저장 수','','number')}`}<label class="f">후속 조치<select id="d-act" data-d="act">${opt(['확대 제작','수정','중단'].map(x=>[x,x]),D.v.act,'미정')}</select></label></div><div class="row"><button class="b p" data-a="dsave">저장</button></div>`;
+ if(D.k==='product')h=`<div class="row sp"><h2>${D.id?'상품 수정':'상품 추가'}</h2>${cls}</div>${di('name','상품명')}${di('url','상품페이지 링크','https://','url')}<div class="row"><button class="b p" data-a="dsave">저장</button>${del()}</div>`;
+ if(D.k==='hook')h=`<div class="row sp"><h2>${D.id?'후킹 수정':'후킹 추가'}</h2>${cls}</div>${di('text','후킹 카피')}<div class="g2"><label class="f">방향<select id="d-dir" data-d="dir">${opt(DIR.slice(1).map((d,i)=>[i+1,d[0]]),D.v.dir,'선택')}</select></label><label class="f">유형<select id="d-type" data-d="type">${opt(HT.map(x=>[x,x]),D.v.type,'선택')}</select></label></div><div class="row"><button class="b p" data-a="dsave">저장</button>${del()}</div>`;
+ e.innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal()}
+function openD(k,id){delArm='';const src=k==='product'?pro(id):k==='hook'?S.hooks.find(h=>h.id===id):k==='perf'?(b=>({...b?.perf,act:b?.act}))(S.briefs.find(b=>b.id===id)):{};D={k,id:id||'',v:{...src}};dialog()}
+async function dsave(){const v={...D.v},k=D.k;delete v.id;let ok;
+ if(k==='perf'){const act=v.act||'';delete v.act;for(const x in v)v[x]=v[x]===''?'':num(v[x]);ok=await put(()=>db.doc('briefs/'+D.id).update({...(RM?{}:{perf:v}),act,at:Date.now()}))}
+ else{if(!(k==='product'?v.name:v.text)?.trim()){toast(k==='product'?'상품명을 입력하세요':'후킹 카피를 입력하세요');return}const c=k==='product'?'products':'hooks';if(k==='hook')v.dir=num(v.dir);else{let u=(v.url||'').trim().replace(/^http:\/\//i,'https://');if(u&&!/^https:\/\//i.test(u))u='https://'+u;try{if(u&&!new URL(u).hostname.includes('.'))throw 0}catch{toast('상품페이지 링크를 확인하세요');return}const n=v.name.trim();for(const x in v)delete v[x];v.name=n;v.url=u}ok=await put(()=>D.id?db.doc(c+'/'+D.id).update(v):db.doc(c+'/'+uid()).set({...v,ct:Date.now(),by:me||''}))}
+ if(ok){toast('저장했습니다');if(k==='perf')openD('brief',D.id);else $('#dlg').close()}}
+async function remove(){if(delArm!==D.id){delArm=D.id;$('#d-del').textContent='한 번 더 누르면 삭제';return}
+ if(D.k==='product'){const n=S.briefs.filter(b=>b.pro===D.id).length;if(n){toast(`이 상품의 지시서 ${n}편을 먼저 옮기거나 삭제하세요`);return}}
+ const c={brief:'briefs',product:'products',hook:'hooks'}[D.k],id=D.id;if(await put(()=>db.doc(c+'/'+id).delete())){$('#dlg').close();toast('삭제했습니다')}}
+$('#dlg').addEventListener('close',()=>{D=null});
+
+/* ── 화면 전환과 이벤트 ── */
+const V={library,create:form,products,hooks,weekly,results,guide};
+function show(v){view=V[v]?v:'library';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+view;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('#new-brief').hidden=view==='create';V[view]()}
+const go=v=>{if(location.hash!=='#'+v)location.hash=v;show(v);scrollTo(0,0)};
+addEventListener('hashchange',()=>{if(location.hash.slice(1)!==view){show(location.hash.slice(1));scrollTo(0,0)}});
+const fresh=x=>{if(!F||F.id||x)F={...blank(),...x};go('create')};
+const A={new:()=>fresh(F&&F.id?{}:null),newp:t=>fresh({pro:t.dataset.id}),cell:t=>{if(+t.dataset.n){const on=$('#f-pro').value===t.dataset.id&&$('#f-dir').value===t.dataset.d;$('#f-pro').value=on?'':t.dataset.id;$('#f-dir').value=on?'':t.dataset.d;library()}else fresh({pro:t.dataset.id,dir:+t.dataset.d})},
+fp:t=>{$('#f-pro').value=$('#f-pro').value===t.dataset.id?'':t.dataset.id;library()},mine:()=>{mine=!mine;library()},clear:()=>{for(const i of['q','f-pro','f-dir','f-cat','f-st'])$('#'+i).value='';mine=false;library()},
+dlg:t=>openD(t.dataset.k,t.dataset.id),close:()=>$('#dlg').close(),dsave,del:remove,save,reset:()=>{const e=F.id;F=blank();P=[];try{localStorage.removeItem('draft')}catch{}e?go('library'):form()},
+edit:()=>edit(S.briefs.find(b=>b.id===D.id)),dup:()=>edit(S.briefs.find(b=>b.id===D.id),1),perf:()=>openD('perf',D.id),cpc:()=>copy(S.briefs.find(b=>b.id===D.id).code),cp:()=>{const b=S.briefs.find(b=>b.id===D.id);copy('[콘텐츠 제작 지시서]\n'+rows(b).map(r=>`${r[0]}: ${r[1]}`).join('\n'))},
+dir:t=>{F.dir=+t.dataset.v;F.sug=[];form()},cat:t=>{F.cat=t.dataset.v;form()},fmt:t=>{F.fmt=t.dataset.v;form()},ch:t=>{const c=CH[t.dataset.v];F.ch=F.ch.includes(c)?F.ch.filter(x=>x!==c):[...F.ch,c];form()},
+trig:t=>{const[i,v]=t.dataset.v.split('-');F.trig=F.trig.map((x,j)=>j==i?(x==v?0:+v):x);form()},ht:t=>{F.hookType=F.hookType===t.dataset.v?'':t.dataset.v;form()},cta:t=>{F.cta=t.dataset.v;form()},
+sug:t=>{const h=F.sug[t.dataset.v];F.hook=h.text;if(HT.includes(h.type))F.hookType=h.type;form()},hk:t=>{const h=S.hooks.find(x=>x.id===t.dataset.v);F.hook=h.text;if(h.type)F.hookType=h.type;form()},
+hkeep:async()=>{if(S.hooks.some(h=>h.text===F.hook)){toast('이미 모음에 있습니다');return}if(await put(()=>db.doc('hooks/'+uid()).set({text:F.hook,dir:F.dir,type:F.hookType,ct:Date.now(),by:me||''})))toast('후킹 모음에 저장했습니다')},
+ai:t=>ai(t.dataset.k),puse:t=>{F=P.splice(t.dataset.i,1)[0];form();$('#v-create .lay').scrollIntoView()},psave:async t=>{const p=P[t.dataset.i];t.disabled=true;if(await put(()=>db.doc('briefs/'+uid()).set({...clean(p),at:Date.now(),ct:Date.now(),by:me||'',ai:true}))){P=P.filter(x=>x!==p);toast('라이브러리에 저장했습니다');form()}else t.disabled=false},
+std:t=>{const h=S.hooks.find(x=>x.id===t.dataset.id);if(!h.std&&S.hooks.filter(x=>x.std).length>=10){toast('팀 표준은 10개까지입니다. 하나를 먼저 해제하세요');return}put(()=>db.doc('hooks/'+h.id).update({std:!h.std}))},usehook:t=>{const h=S.hooks.find(x=>x.id===t.dataset.id);fresh({hook:h.text,dir:h.dir,hookType:h.type||''})},
+wk:t=>{const d=new Date(week+'T00:00');d.setDate(d.getDate()+ +t.dataset.d);week=ymd(d);weekly()},
+csv:async()=>{const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},K=['콘텐츠 코드','상품','상품페이지','타깃','콘텐츠 카테고리','표현 형식','심리 트리거','후킹 유형','첫 3초 카피','첫 장면','중간 장면','마지막 장면','핵심 USP','증명 방식','영상 길이','CTA','매체','시리즈','상태','예정일','담당','노출','조회수','클릭','구매','광고비','매출','3초 유지율','저장 수','후속 조치'],L=flt().map(b=>{const p=b.perf||{};return[b.code,pn(b.pro),pro(b.pro)?.url,tgt(b),dn(b.dir),fn(b.fmt),tr(b),b.hookType,b.hook,b.s1,b.s2,b.s3,b.usp,b.proof,b.len,[b.cta,b.ctaText].filter(Boolean).join(' '),(b.ch||[]).join(', '),b.series,b.st,b.due,b.own?who(b.own):'',p.imp,p.view,p.clk,p.buy,p.cost,p.rev,p.r3,p.sv,b.act]});
+ try{await dl.save({filename:'콘텐츠_라이브러리.csv',data:'\ufeff'+[K,...L].map(r=>r.map(q).join(',')).join('\r\n')})}catch{toast('내려받지 않았습니다')}}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)A[t.dataset.a]?.(t);else if(e.target===$('#dlg'))$('#dlg').close()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.f){F[d.f]=t.value;if(d.f==='pro')form();else draft()}else if(d.t){F.trig=F.trig.map((x,i)=>i==d.t?+t.value:x);form()}else if(d.q){F.q=F.q.map((x,i)=>i==d.q?+t.checked:x);draft()}else if(d.r){F.r=F.r.map((x,i)=>i==d.r?+t.checked:x);draft()}else if(d.d)D.v[d.d]=t.value;else if(t.id==='own-q'){const q=t.value.trim();if(q)user.search(q).then(l=>{if(!l.length||t.value.trim()!==q)return;l.forEach(p=>names[p.id]=p.name);people=l;if(l.length===1){F.own=l[0].id;draft()}if($('#i-own'))$('#i-own').innerHTML=opt(own(),F.own,'미정')})}else if(['q','f-pro','f-dir','f-cat','f-st'].includes(t.id))library();else if(t.id==='h-dir'||t.id==='h-std')hooks();else if(t.id==='r-ax')results()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a2==='st'){const id=D.id,b=S.briefs.find(x=>x.id===id);put(()=>db.doc('briefs/'+id).update({st:t.value,at:Date.now()})).then(ok=>ok&&toast(['제작','집행','완료'].includes(t.value)&&(b.q||[]).filter(Boolean).length<5?'상태를 바꿨습니다. 제작 전 점검이 아직 끝나지 않았습니다':'상태를 바꿨습니다'))}
+ if(t.id==='wtot'){const n=Math.round(num(t.value));if(n>0&&n<=500)put(()=>db.doc('settings/weekly').set({total:n}))}});
+function refresh(){if(view==='create'){const e=$('#i-pro');if(e&&!busy){const a=document.activeElement;if(!a||a===document.body||!$('#form').contains(a))form();else for(const s of['#i-pro','#ai-pro'])if($(s))$(s).innerHTML=opt(S.products.map(p=>[p.id,p.name]),F.pro,'상품 선택')}}else V[view]();if(D?.k==='brief'&&$('#dlg').open&&!$('#dlg').contains(document.activeElement?.closest?.('select')))dialog()}
+async function loadNames(){if(!user)return;const ids=[...new Set(S.briefs.map(b=>b.own).concat(me).filter(Boolean))].filter(i=>!(i in names));if(!ids.length)return;try{const p=await user.profiles(ids);ids.forEach(i=>names[i]=p?.[i]?.name||'');refresh()}catch{}}
+
+async function start(h){try{F=h?.F||JSON.parse(localStorage.getItem('draft')||'null')}catch{}F=F?{...blank(),...F}:blank();P=h?.P||[];
+ show(location.hash.slice(1)||h?.view||'library');if(h?.D){D=h.D;if(D.k!=='brief')dialog()}
+ const c=window.claude;if(!c?.use){note('미리보기 화면입니다. 저장 기능은 게시된 페이지에서 작동합니다.');loaded={products:1,briefs:1};refresh();return}
+ const t=setTimeout(()=>note('데이터를 불러오지 못하고 있습니다. 연결되면 자동으로 표시됩니다.'),10000);
+ c.use('user').then(async u=>{user=u;if(!u)return;me=await u.id();if(await u.can('data.write')===false){canW=false;note('보기 전용 권한입니다. 지시서를 저장하려면 관리자에게 팀 암호를 확인하세요.')}loadNames();try{people=(await u.search(''))||[];if(!Array.isArray(people))people=[]}catch{}refresh()}).catch(()=>{});
+ c.use('sample').then(s=>{sample=s;if(view==='create')refresh()}).catch(()=>{});c.use('downloads').then(d=>{dl=d;$('#csv').hidden=!d}).catch(()=>{});
+ db=await c.use('db').catch(()=>null);if(!db){clearTimeout(t);note('저장소에 연결할 수 없습니다. config.js 설정을 확인하세요. 가이드 메뉴는 그대로 볼 수 있습니다.');loaded={products:1,briefs:1};refresh();return}
+ const err=()=>{clearTimeout(t);note('저장소 연결이 끊겼습니다. 페이지를 다시 열어 주세요.')};
+ for(const k of['products','briefs','hooks'])db.collection(k).onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));if(k==='products')S[k].sort((a,b)=>(a.ct||0)-(b.ct||0));if(!s.metadata.fromCache||s.docs.length)loaded[k]=1;if(!s.metadata.fromCache){clearTimeout(t);if(canW)note('')}if(D?.k==='brief'&&k==='briefs'&&!S.briefs.some(b=>b.id===D.id))$('#dlg').close();refresh();if(k==='briefs')loadNames()},err);
+ db.doc('settings/weekly').onSnapshot(s=>{total=num(s.data()?.total)||50;if(view==='weekly')weekly()},()=>{})}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({F,P,D,view}));hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
